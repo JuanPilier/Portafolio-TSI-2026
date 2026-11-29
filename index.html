@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portafolio y Proyecto Final - TSI</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Courier New', Courier, monospace;
+    }
+
+    body {
+      background-color: #040706;
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(0, 255, 136, 0.09), transparent 42%),
+        radial-gradient(circle at 85% 25%, rgba(56, 189, 248, 0.06), transparent 40%),
+        linear-gradient(rgba(0, 255, 136, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 136, 0.045) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+      color: #e6ffef;
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    @keyframes entradaSuave {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes panelRevelado {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes escanearLinea {
+      0% {
+        transform: translateX(-100%);
+      }
+      100% {
+        transform: translateX(260%);
+      }
+    }
+
+    @keyframes pulsoBorde {
+      0%, 100% {
+        box-shadow: 0 0 18px rgba(0, 255, 136, 0.14);
+      }
+      50% {
+        box-shadow: 0 0 28px rgba(0, 255, 136, 0.28);
+      }
+    }
+
+    @keyframes vaivenFooter {
+      0% {
+        transform: translateX(-28%);
+      }
+      100% {
+        transform: translateX(28%);
+      }
+    }
+
+    .barra-superior {
+      background-color: rgba(6, 13, 10, 0.96);
+      backdrop-filter: blur(8px);
+      padding: 0.9rem 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid #00ff88;
+      box-shadow: 0 4px 20px rgba(0, 255, 136, 0.14);
+    }
+
+    .botones-arriba {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .btn-nav {
+      background-color: #0b1a13;
+      color: #a7f3d0;
+      text-decoration: none;
+      border: 1px solid #1f6f4a;
+      padding: 0.62rem 1.25rem;
+      border-radius: 7px;
+      font-weight: bold;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.22s ease, background-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .btn-nav:hover {
+      transform: translateY(-2px);
+      border-color: #00ff88;
+      color: #00ff88;
+      box-shadow: 0 4px 14px rgba(0, 255, 136, 0.22);
+    }
+
+    .btn-nav.activo {
+      background-color: #00ff88;
+      color: #031008;
+      border-color: #00ff88;
+      transform: translateY(-1px);
+      box-shadow: 0 0 16px rgba(0, 255, 136, 0.55);
+    }
+
+    .seccion-bloque {
+      max-width: 1050px;
+      margin: 2.2rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .vista-seccion {
+      display: none;
+    }
+
+    .vista-seccion.activa {
+      display: block;
+      animation: entradaSuave 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .seccion-bloque h2 {
+      text-align: center;
+      color: #00ff88;
+      margin-bottom: 1.5rem;
+      font-size: 1.75rem;
+      letter-spacing: 0.5px;
+      text-shadow: 0 0 14px rgba(0, 255, 136, 0.32);
+    }
+
+    /* Inicio */
+    .caja-proposito {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(165deg, rgba(11, 24, 18, 0.97) 0%, rgba(6, 13, 10, 0.98) 100%);
+      border: 1px solid #00ff88;
+      border-radius: 14px;
+      padding: 2.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+      animation: pulsoBorde 4s ease-in-out infinite;
+    }
+
+    .caja-proposito::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #00ff88, #38bdf8, transparent);
+      animation: escanearLinea 4.5s linear infinite;
+    }
+
+    .caja-proposito h1 {
+      color: #00ff88;
+      font-size: 1.9rem;
+      text-align: center;
+      text-shadow: 0 0 14px rgba(0, 255, 136, 0.28);
+    }
+
+    .caja-proposito > p {
+      background-color: rgba(4, 9, 7, 0.85);
+      border-left: 3px solid #38bdf8;
+      padding: 0.85rem 1.1rem;
+      border-radius: 0 8px 8px 0;
+      color: #dcfce7;
+    }
+
+    .grid-proposito {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.35rem;
+      margin-top: 0.4rem;
+    }
+
+    .item-proposito {
+      background: linear-gradient(180deg, #091610 0%, #050b08 100%);
+      border: 1px solid #1e6b45;
+      border-radius: 12px;
+      padding: 1.35rem;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .item-proposito:hover {
+      transform: translateY(-4px);
+      border-color: #00ff88;
+      box-shadow: 0 10px 24px rgba(0, 255, 136, 0.14);
+    }
+
+    .item-proposito h3 {
+      color: #4ade80;
+      margin-bottom: 0.55rem;
+      font-size: 1.1rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid rgba(74, 222, 128, 0.22);
+    }
+
+    .item-proposito p {
+      color: #d1fae5;
+    }
+
+    /* Tarjetas de integrantes (sin foto inicial, solo nombre y botón Sobre Mí) */
+    .lista-integrantes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.15rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .tarjeta-selector-integrante {
+      background: linear-gradient(180deg, #0c1d15 0%, #07110c 100%);
+      border: 1px solid #1d6b47;
+      border-radius: 12px;
+      padding: 1.35rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 0.9rem;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .tarjeta-selector-integrante:hover {
+      transform: translateY(-5px);
+      border-color: #00ff88;
+      box-shadow: 0 10px 22px rgba(0, 255, 136, 0.16);
+    }
+
+    .nombre-selector {
+      color: #f0fdf4;
+      font-weight: bold;
+      font-size: 1rem;
+    }
+
+    .btn-sobre {
+      background-color: #00e676;
+      color: #041009;
+      border: 1px solid #00ff88;
+      padding: 0.58rem 1.25rem;
+      border-radius: 7px;
+      font-weight: bold;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-sobre:hover {
+      transform: scale(1.04);
+      background-color: #00ff88;
+      box-shadow: 0 0 14px rgba(0, 255, 136, 0.45);
+    }
+
+    .btn-sobre.activo {
+      background-color: #38bdf8;
+      border-color: #7dd3fc;
+      color: #041018;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.5);
+    }
+
+    /* Botones de experiencias y proyectos anteriores */
+    .lista-botones-nombres {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .btn-persona {
+      background: linear-gradient(180deg, #0b1b14 0%, #07110c 100%);
+      color: #6ee7b7;
+      border: 1px solid #1f6f4a;
+      padding: 0.9rem 1.45rem;
+      border-radius: 9px;
+      font-weight: bold;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: transform 0.22s ease, background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .btn-persona:hover {
+      transform: translateY(-3px);
+      border-color: #00ff88;
+      color: #00ff88;
+      box-shadow: 0 6px 18px rgba(0, 255, 136, 0.22);
+    }
+
+    .btn-persona.activo {
+      background: linear-gradient(135deg, #00ff88 0%, #34d399 100%);
+      color: #041209;
+      border-color: #00ff88;
+      transform: translateY(-2px);
+      box-shadow: 0 0 18px rgba(0, 255, 136, 0.45);
+    }
+
+    /* Paneles internos de detalle */
+    .panel-detalle {
+      background: linear-gradient(155deg, rgba(11, 24, 18, 0.97) 0%, rgba(5, 11, 8, 0.99) 100%);
+      border: 1px solid #00ff88;
+      border-radius: 14px;
+      padding: 1.9rem;
+      display: none;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 22px rgba(0, 255, 136, 0.14);
+    }
+
+    .panel-detalle.visible {
+      display: block;
+      animation: panelRevelado 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .detalle-integrante-contenido {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.9rem;
+    }
+
+    .columna-foto-blog {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
+      width: 220px;
+      background-color: rgba(4, 10, 7, 0.78);
+      border: 1px solid rgba(0, 255, 136, 0.28);
+      border-radius: 12px;
+      padding: 1rem;
+    }
+
+    .columna-foto-blog img {
+      width: 100%;
+      max-width: 190px;
+      height: 245px;
+      object-fit: contain;
+      object-position: top center;
+      background-color: #030705;
+      border-radius: 10px;
+      border: 2px solid #00ff88;
+      box-shadow: 0 0 16px rgba(0, 255, 136, 0.32);
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .columna-foto-blog img:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 22px rgba(0, 255, 136, 0.55);
+    }
+
+    .btn-blog {
+      display: inline-block;
+      margin-top: 1.1rem;
+      background-color: #00e676;
+      color: #041009;
+      border: 1px solid #00ff88;
+      text-decoration: none;
+      padding: 0.65rem 1.25rem;
+      border-radius: 7px;
+      font-weight: bold;
+      text-align: center;
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-blog:hover {
+      transform: translateY(-2px);
+      background-color: #00ff88;
+      box-shadow: 0 0 14px rgba(0, 255, 136, 0.55);
+    }
+
+    .detalle-integrante-contenido h3 {
+      color: #00ff88;
+      font-size: 1.35rem;
+      text-shadow: 0 0 10px rgba(0, 255, 136, 0.22);
+    }
+
+    .detalle-integrante-contenido p {
+      margin-bottom: 0.85rem;
+      color: #e6ffef;
+      background-color: rgba(4, 10, 7, 0.55);
+      padding: 0.7rem 0.9rem;
+      border-radius: 8px;
+      border-left: 2px solid rgba(74, 222, 128, 0.45);
+    }
+
+    .matricula {
+      display: inline-block;
+      color: #7dd3fc !important;
+      background-color: rgba(14, 116, 144, 0.16) !important;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-left: 3px solid #38bdf8 !important;
+      margin: 0.45rem 0 1rem !important;
+      padding: 0.35rem 0.75rem !important;
+      border-radius: 6px !important;
+      font-size: 0.94rem;
+    }
+
+    /* Proyectos Anteriores */
+    .panel-proyecto-previo h3 {
+      color: #00ff88;
+      margin-bottom: 0.95rem;
+      font-size: 1.25rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid rgba(0, 255, 136, 0.3);
+      text-shadow: 0 0 10px rgba(0, 255, 136, 0.22);
+    }
+
+    .ficha-proyecto-previo {
+      background-color: rgba(4, 10, 7, 0.65);
+      padding: 1rem 1.15rem;
+      border-radius: 10px;
+      border-left: 3px solid #38bdf8;
+      margin-bottom: 1rem;
+    }
+
+    .ficha-proyecto-previo h4 {
+      color: #4ade80;
+      font-size: 1.05rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .ficha-proyecto-previo p {
+      color: #ecfdf5;
+      font-size: 0.98rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .grupo-enlaces-proyecto {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .enlace-repo {
+      display: inline-block;
+      color: #041009;
+      background-color: #00e676;
+      text-decoration: none;
+      font-weight: bold;
+      border: 1px solid #00ff88;
+      padding: 0.58rem 1.05rem;
+      border-radius: 7px;
+      font-size: 0.92rem;
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .enlace-repo:hover {
+      transform: translateY(-2px);
+      background-color: #00ff88;
+      box-shadow: 0 0 14px rgba(0, 255, 136, 0.45);
+    }
+
+    .enlace-repo.secundario {
+      background-color: #0b1f29;
+      color: #7dd3fc;
+      border-color: #38bdf8;
+    }
+
+    .enlace-repo.secundario:hover {
+      background-color: #133647;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.35);
+    }
+
+    /* Sección del juego escalada al 80% y compactada */
+    #juego-secreto.seccion-bloque {
+      margin: 0.8rem auto 1.2rem;
+      padding: 0 1rem;
+    }
+
+    #juego-secreto h2 {
+      font-size: 1.45rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .marco-zoom-juego {
+      zoom: 0.8;
+      transform: scale(0.8);
+      transform-origin: top center;
+      width: 125%;
+      margin-left: -12.5%;
+    }
+
+    @supports (zoom: 0.8) {
+      .marco-zoom-juego {
+        transform: none;
+        width: 100%;
+        margin-left: 0;
+      }
+    }
+
+    /* Pantalla previa del juego */
+    .intro-juego {
+      max-width: 540px;
+      margin: 0 auto;
+      background-color: rgba(10, 20, 15, 0.96);
+      border: 1px solid #00ff88;
+      border-radius: 12px;
+      padding: 1.4rem 1.6rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.85rem;
+      box-shadow: 0 0 20px rgba(0, 255, 136, 0.08);
+    }
+
+    .intro-juego.oculto {
+      display: none;
+    }
+
+    .intro-juego h3 {
+      color: #00ff88;
+      font-size: 1.2rem;
+    }
+
+    .intro-juego p {
+      color: #e2fbe8;
+      font-size: 0.94rem;
+    }
+
+    .reglas-juego {
+      width: 100%;
+      background-color: #060d0a;
+      border: 1px solid #166534;
+      border-radius: 10px;
+      padding: 0.85rem 1.1rem;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: 0.9rem;
+    }
+
+    .btn-iniciar-partida {
+      margin-top: 0.25rem;
+      background-color: #00e676;
+      color: #041009;
+      border: 1px solid #00ff88;
+      padding: 0.75rem 1.6rem;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-iniciar-partida:hover {
+      background-color: #00ff88;
+      box-shadow: 0 0 14px rgba(0, 255, 136, 0.55);
+    }
+
+    /* Escena animada del hacker */
+    .escena-hacker {
+      position: relative;
+      z-index: 3;
+      background-color: #050c09;
+      border: 1px solid #166534;
+      border-radius: 10px;
+      padding: 0.45rem 0.65rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.15rem;
+      transition: border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .svg-hacker {
+      width: 100%;
+      max-width: 300px;
+      height: 92px;
+      overflow: visible;
+    }
+
+    .estado-hacker {
+      font-size: 0.8rem;
+      color: #4ade80;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .escena-hacker .linea-cod {
+      opacity: 0;
+    }
+
+    .escena-hacker .sonrisa-hacker,
+    .escena-hacker .boca-triste,
+    .escena-hacker .boca-celebracion,
+    .escena-hacker .cejas-tristes,
+    .escena-hacker .lagrima {
+      opacity: 0;
+    }
+
+    .escena-hacker .boca-neutra {
+      opacity: 1;
+    }
+
+    .escena-hacker .personaje-hacker {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .escena-hacker.modo-inicio .linea-1 {
+      animation: aparecerLinea 3.2s ease-in-out forwards;
+    }
+
+    .escena-hacker.modo-inicio .linea-2 {
+      animation: aparecerLinea 3.2s ease-in-out 0.35s forwards;
+    }
+
+    .escena-hacker.modo-inicio .linea-3 {
+      animation: aparecerLinea 3.2s ease-in-out 0.7s forwards;
+    }
+
+    @keyframes aparecerLinea {
+      0%, 10% {
+        opacity: 0;
+      }
+      20%, 82% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0.45;
+      }
+    }
+
+    .escena-hacker.modo-inicio .brazo-derecho {
+      transform-box: fill-box;
+      transform-origin: 12px 12px;
+      animation: teclearYSenalar 3.2s ease-in-out forwards;
+    }
+
+    @keyframes teclearYSenalar {
+      0%, 48% {
+        transform: rotate(0deg) translateY(0px);
+      }
+      12%, 24%, 36% {
+        transform: rotate(7deg) translateY(3px);
+      }
+      18%, 30%, 42% {
+        transform: rotate(-4deg) translateY(-1px);
+      }
+      58%, 88% {
+        transform: rotate(-36deg) translate(6px, -10px);
+      }
+      100% {
+        transform: rotate(-20deg) translate(3px, -5px);
+      }
+    }
+
+    .escena-hacker.modo-inicio .sonrisa-hacker {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: mostrarSonrisa 3.2s ease-in-out forwards;
+    }
+
+    .escena-hacker.modo-inicio .boca-neutra {
+      animation: ocultarBoca 3.2s ease-in-out forwards;
+    }
+
+    @keyframes ocultarBoca {
+      0%, 56% {
+        opacity: 1;
+      }
+      62%, 100% {
+        opacity: 0;
+      }
+    }
+
+    @keyframes mostrarSonrisa {
+      0%, 58% {
+        opacity: 0;
+        transform: scale(0.7);
+      }
+      66%, 100% {
+        opacity: 1;
+        transform: scale(1.08);
+      }
+    }
+
+    .escena-hacker.modo-ganar {
+      border-color: #fbbf24;
+      background-color: #141206;
+    }
+
+    .escena-hacker.modo-ganar .estado-hacker {
+      color: #fde047;
+    }
+
+    .escena-hacker.modo-ganar .boca-neutra,
+    .escena-hacker.modo-ganar .sonrisa-hacker,
+    .escena-hacker.modo-ganar .boca-celebracion {
+      opacity: 0;
+    }
+
+    .escena-hacker.modo-ganar .boca-triste,
+    .escena-hacker.modo-ganar .cejas-tristes,
+    .escena-hacker.modo-ganar .lagrima {
+      opacity: 1;
+    }
+
+    .escena-hacker.modo-ganar .personaje-hacker {
+      animation: reaccionTriste 0.65s ease-in-out infinite;
+    }
+
+    .escena-hacker.modo-ganar .lagrima {
+      animation: caerLagrima 1.1s ease-in infinite;
+    }
+
+    @keyframes reaccionTriste {
+      0%, 100% {
+        transform: translate(0px, 2px) rotate(0deg);
+      }
+      25% {
+        transform: translate(-2px, 3px) rotate(-2deg);
+      }
+      75% {
+        transform: translate(2px, 3px) rotate(2deg);
+      }
+    }
+
+    @keyframes caerLagrima {
+      0% {
+        transform: translateY(0px);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(11px);
+        opacity: 0;
+      }
+    }
+
+    .escena-hacker.modo-perder {
+      border-color: #00ff88;
+      background-color: #072414;
+    }
+
+    .escena-hacker.modo-perder .estado-hacker {
+      color: #00ff88;
+    }
+
+    .escena-hacker.modo-perder .boca-neutra,
+    .escena-hacker.modo-perder .sonrisa-hacker,
+    .escena-hacker.modo-perder .boca-triste,
+    .escena-hacker.modo-perder .cejas-tristes,
+    .escena-hacker.modo-perder .lagrima {
+      opacity: 0;
+    }
+
+    .escena-hacker.modo-perder .boca-celebracion {
+      opacity: 1;
+    }
+
+    .escena-hacker.modo-perder .personaje-hacker {
+      animation: celebrarHacker 0.55s ease-in-out infinite;
+    }
+
+    .escena-hacker.modo-perder .brazo-derecho {
+      transform-box: fill-box;
+      transform-origin: 12px 12px;
+      animation: levantarBrazoCelebracion 0.55s ease-in-out infinite;
+    }
+
+    @keyframes celebrarHacker {
+      0%, 100% {
+        transform: translateY(0px) scale(1);
+      }
+      50% {
+        transform: translateY(-6px) scale(1.03);
+      }
+    }
+
+    @keyframes levantarBrazoCelebracion {
+      0%, 100% {
+        transform: rotate(-42deg) translate(4px, -10px);
+      }
+      50% {
+        transform: rotate(-56deg) translate(6px, -14px);
+      }
+    }
+
+    /* Juego */
+    .contenedor-juego {
+      position: relative;
+      overflow: hidden;
+      max-width: 540px;
+      margin: 0 auto;
+      background-color: rgba(10, 20, 15, 0.96);
+      border: 1px solid #00ff88;
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      display: none;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .contenedor-juego.visible {
+      display: flex;
+    }
+
+    .contenedor-juego h3,
+    .contenedor-juego .sub-juego,
+    .contenedor-juego .intentos {
+      text-align: center;
+      position: relative;
+      z-index: 3;
+    }
+
+    .contenedor-juego h3 {
+      font-size: 1.15rem;
+    }
+
+    .sub-juego,
+    .intentos {
+      font-size: 0.92rem;
+    }
+
+    .contenedor-juego.ganador {
+      border-color: #00ff88;
+      background-color: #092917;
+      box-shadow: 0 0 22px rgba(0, 255, 136, 0.3);
+    }
+
+    .contenedor-juego.perdedor {
+      border-color: #ff1744;
+      background-color: #2b070e;
+      box-shadow: 0 0 22px rgba(255, 23, 68, 0.28);
+    }
+
+    .zona-celebracion {
+      position: relative;
+      z-index: 3;
+      min-height: 36px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .pieza-celebracion {
+      font-size: 1.5rem;
+      display: inline-block;
+      animation: reboteCelebracion 0.9s ease-in-out infinite;
+    }
+
+    @keyframes reboteCelebracion {
+      0% {
+        transform: translateY(8px) scale(0.75) rotate(-10deg);
+        opacity: 0.5;
+      }
+      50% {
+        transform: translateY(-10px) scale(1.25) rotate(10deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(8px) scale(0.75) rotate(-10deg);
+        opacity: 0.5;
+      }
+    }
+
+    .carabela-burla {
+      display: none;
+      position: relative;
+      z-index: 3;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.15rem;
+      margin: 0.1rem auto;
+    }
+
+    .carabela-burla.activa {
+      display: flex;
+    }
+
+    .emoji-carabela {
+      font-size: 2.5rem;
+      display: inline-block;
+      animation: burlaCarabela 0.85s ease-in-out infinite;
+    }
+
+    .texto-burla {
+      font-size: 0.85rem;
+      font-weight: bold;
+      color: #fda4af;
+    }
+
+    @keyframes burlaCarabela {
+      0% {
+        transform: rotate(0deg) scale(1);
+      }
+      20% {
+        transform: rotate(-18deg) scale(1.12) translateY(-3px);
+      }
+      40% {
+        transform: rotate(18deg) scale(1.12) translateY(-3px);
+      }
+      60% {
+        transform: rotate(-14deg) scale(1.06) translateY(0px);
+      }
+      80% {
+        transform: rotate(14deg) scale(1.06) translateY(0px);
+      }
+      100% {
+        transform: rotate(0deg) scale(1);
+      }
+    }
+
+    input[type="number"] {
+      position: relative;
+      z-index: 3;
+      padding: 0.65rem;
+      border-radius: 6px;
+      border: 1px solid #00ff88;
+      font-size: 0.96rem;
+      width: 100%;
+      background-color: #040a07;
+      color: #00ff88;
+    }
+
+    .botones-juego {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      gap: 0.7rem;
+    }
+
+    button.accion-juego {
+      padding: 0.65rem 0.9rem;
+      border: 1px solid #00ff88;
+      border-radius: 6px;
+      background-color: #00e676;
+      color: #041009;
+      font-weight: bold;
+      cursor: pointer;
+      flex: 1;
+      transition: all 0.2s ease;
+    }
+
+    button.accion-juego:hover {
+      background-color: #00ff88;
+      box-shadow: 0 0 10px rgba(0, 255, 136, 0.45);
+    }
+
+    button.accion-juego:disabled {
+      background-color: #1e293b;
+      border-color: #475569;
+      color: #94a3b8;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    button.btn-secundario {
+      background-color: #0f291e;
+      color: #00ff88;
+      border-color: #22c55e;
+    }
+
+    button.btn-secundario:hover {
+      background-color: #16422f;
+    }
+
+    .mensaje {
+      position: relative;
+      z-index: 3;
+      font-weight: bold;
+      text-align: center;
+      min-height: 1.4rem;
+      font-size: 0.92rem;
+    }
+
+    /* Experiencias */
+    .panel-experiencia h3 {
+      color: #00ff88;
+      margin-bottom: 0.95rem;
+      font-size: 1.25rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid rgba(0, 255, 136, 0.3);
+      text-shadow: 0 0 10px rgba(0, 255, 136, 0.22);
+    }
+
+    .panel-experiencia p {
+      color: #ecfdf5;
+      font-size: 1rem;
+      background-color: rgba(4, 10, 7, 0.65);
+      padding: 1rem 1.15rem;
+      border-radius: 10px;
+      border-left: 3px solid #38bdf8;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.3rem;
+      background-color: #06100c;
+      border-top: 1px solid #00ff88;
+      color: #00ff88;
+      font-weight: bold;
+      margin-top: 3rem;
+      overflow: hidden;
+    }
+
+    .texto-footer-movil {
+      display: inline-block;
+      animation: vaivenFooter 4.5s ease-in-out infinite alternate;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 850px) {
+      .lista-integrantes {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .grid-proposito {
+        grid-template-columns: 1fr;
+      }
+
+      .detalle-integrante-contenido {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .botones-juego {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="barra-superior">
+    <nav class="botones-arriba">
+      <button type="button" class="btn-nav activo" data-seccion="inicio">Inicio</button>
+      <button type="button" class="btn-nav" data-seccion="integrantes">Integrantes</button>
+      <button type="button" class="btn-nav" data-seccion="juego-secreto">🎮 Juego</button>
+      <button type="button" class="btn-nav" data-seccion="experiencias">Experiencias</button>
+      <button type="button" class="btn-nav" data-seccion="proyectos-anteriores">Proyectos Anteriores</button>
+    </nav>
+  </header>
+
+  <!-- 1. INICIO -->
+  <section id="inicio" class="seccion-bloque vista-seccion activa">
+    <div class="caja-proposito">
+      <h1>Portafolio Web y Proyecto Final - TSI</h1>
+      <p>
+        Esta página web ha sido creada como proyecto final de la asignatura
+        <strong>Tecnología y Servicios de Internet</strong>, utilizando
+        <strong>HTML, CSS y JavaScript</strong>.
+      </p>
+
+      <div class="grid-proposito">
+        <div class="item-proposito">
+          <h3>¿Por qué fue creada?</h3>
+          <p>
+            Porque se busca aplicar los conocimientos del curso en un sitio web funcional,
+            ordenado y adaptable a computadoras, tabletas y celulares.
+          </p>
+        </div>
+
+        <div class="item-proposito">
+          <h3>¿Para qué fue creada?</h3>
+          <p>
+            Para presentar los integrantes, dar acceso directo a los blogs del examen parcial,
+            mostrar experiencias individuales y ofrecer el juego <strong>Número Secreto</strong>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. INTEGRANTES -->
+  <section id="integrantes" class="seccion-bloque vista-seccion">
+    <h2>Integrantes</h2>
+
+    <div class="lista-integrantes">
+      <div class="tarjeta-selector-integrante">
+        <span class="nombre-selector">Juan Ernesto Pilier Rijo</span>
+        <button type="button" class="btn-sobre" data-id="1">Sobre Mí</button>
+      </div>
+
+      <div class="tarjeta-selector-integrante">
+        <span class="nombre-selector">Ivor Junior Bird Milford</span>
+        <button type="button" class="btn-sobre" data-id="2">Sobre Mí</button>
+      </div>
+
+      <div class="tarjeta-selector-integrante">
+        <span class="nombre-selector">Juan Emmanuel King Quezada</span>
+        <button type="button" class="btn-sobre" data-id="3">Sobre Mí</button>
+      </div>
+    </div>
+
+    <div id="detalle-integrante" class="panel-detalle"></div>
+  </section>
+
+  <!-- 3. JUEGO -->
+  <section id="juego-secreto" class="seccion-bloque vista-seccion">
+    <h2>🎮 Juego: Número Secreto 🎯</h2>
+
+    <div class="marco-zoom-juego">
+      <div class="intro-juego" id="intro-juego">
+        <h3>🔐 Desafío: Descubre el Número Secreto</h3>
+        <p>
+          El sistema generará un código numérico oculto entre <strong>1 y 10</strong>.
+          Tu misión es descifrarlo antes de quedarte sin intentos.
+        </p>
+
+        <div class="reglas-juego">
+          <p>📌 <strong>Rango válido:</strong> Números enteros del 1 al 10.</p>
+          <p>⏳ <strong>Oportunidades:</strong> Dispones de 3 intentos por partida.</p>
+          <p>🧭 <strong>Pistas dinámicas:</strong> Después de cada fallo sabrás si el número secreto es mayor o menor.</p>
+          <p>🔒 <strong>Bloqueo de reinicio:</strong> El botón de nueva partida permanece deshabilitado hasta ganar o perder.</p>
+        </div>
+
+        <button type="button" class="btn-iniciar-partida" id="btn-iniciar-partida">
+          ▶️ Iniciar Partida
+        </button>
+      </div>
+
+      <div class="contenedor-juego" id="caja-juego">
+        <div class="escena-hacker" id="escena-hacker">
+          <svg class="svg-hacker" viewBox="0 0 340 115" role="img" aria-label="Hacker escribiendo código, señalando la pantalla y reaccionando al resultado">
+            <rect x="155" y="10" width="130" height="74" rx="6" fill="#04100a" stroke="#00ff88" stroke-width="2"/>
+            <rect x="208" y="84" width="24" height="8" fill="#14532d"/>
+            <rect x="195" y="92" width="50" height="4" rx="2" fill="#00ff88"/>
+
+            <line class="linea-cod linea-1" x1="166" y1="26" x2="245" y2="26" stroke="#00ff88" stroke-width="3" stroke-linecap="round"/>
+            <line class="linea-cod linea-2" x1="166" y1="40" x2="268" y2="40" stroke="#4ade80" stroke-width="3" stroke-linecap="round"/>
+            <line class="linea-cod linea-3" x1="166" y1="54" x2="225" y2="54" stroke="#86efac" stroke-width="3" stroke-linecap="round"/>
+            <text x="166" y="71" fill="#00ff88" font-size="11" font-family="monospace">target = rand(1..10)</text>
+
+            <g class="personaje-hacker">
+              <path d="M46 98 Q62 66 86 66 Q110 66 126 98 Z" fill="#0f291e" stroke="#00ff88" stroke-width="2"/>
+              <circle cx="86" cy="46" r="18" fill="#091811" stroke="#00ff88" stroke-width="2"/>
+
+              <circle cx="80" cy="44" r="2.3" fill="#00ff88"/>
+              <circle cx="92" cy="44" r="2.3" fill="#00ff88"/>
+
+              <g class="cejas-tristes">
+                <line x1="76" y1="39" x2="83" y2="41" stroke="#fde047" stroke-width="2" stroke-linecap="round"/>
+                <line x1="96" y1="39" x2="89" y2="41" stroke="#fde047" stroke-width="2" stroke-linecap="round"/>
+              </g>
+
+              <circle class="lagrima" cx="77" cy="48" r="2" fill="#38bdf8"/>
+
+              <line class="boca-neutra" x1="81" y1="53" x2="91" y2="53" stroke="#86efac" stroke-width="2" stroke-linecap="round"/>
+              <path class="sonrisa-hacker" d="M79 51 Q86 59 93 51" fill="none" stroke="#00ff88" stroke-width="2.4" stroke-linecap="round"/>
+              <path class="boca-triste" d="M79 56 Q86 49 93 56" fill="none" stroke="#fde047" stroke-width="2.4" stroke-linecap="round"/>
+              <path class="boca-celebracion" d="M78 51 Q86 61 94 51 Z" fill="#00ff88" stroke="#00ff88" stroke-width="1.8" stroke-linejoin="round"/>
+            </g>
+
+            <rect x="74" y="88" width="66" height="8" rx="2" fill="#07150e" stroke="#4ade80" stroke-width="1.5"/>
+
+            <g class="brazo-derecho">
+              <path d="M104 76 L128 88 L152 62" fill="none" stroke="#00ff88" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="154" cy="60" r="3.5" fill="#00ff88"/>
+            </g>
+          </svg>
+          <p class="estado-hacker" id="estado-hacker">💻 Inyectando código y preparando el número secreto...</p>
+        </div>
+
+        <h3>🔮 Adivina el Número Secreto 🔢</h3>
+        <p class="sub-juego">
+          Selecciona un número del <strong>1 al 10</strong>. Tienes máximo <strong>3 intentos</strong> ⏳.
+        </p>
+        <p class="intentos">
+          ❤️ Intentos restantes: <span id="contador-intentos">3</span>
+        </p>
+
+        <input type="number" id="input-numero" min="1" max="10" placeholder="🔢 Escribe un número del 1 al 10">
+
+        <div class="botones-juego">
+          <button type="button" class="accion-juego" id="btn-intentar">🔍 Adivinar</button>
+          <button type="button" class="accion-juego btn-secundario" id="btn-reiniciar" disabled>🔄 Nueva partida</button>
+        </div>
+
+        <div class="zona-celebracion" id="zona-celebracion"></div>
+
+        <div class="carabela-burla" id="carabela-burla" aria-hidden="true">
+          <span class="emoji-carabela">💀</span>
+          <span class="texto-burla">¡Je, je, je! ¡No adivinaste! 😜</span>
+        </div>
+
+        <p id="mensaje-juego" class="mensaje"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. EXPERIENCIAS -->
+  <section id="experiencias" class="seccion-bloque vista-seccion">
+    <h2>Experiencias</h2>
+
+    <div class="lista-botones-nombres">
+      <button type="button" class="btn-persona btn-experiencia" data-id="1">
+        Juan Ernesto Pilier Rijo
+      </button>
+      <button type="button" class="btn-persona btn-experiencia" data-id="2">
+        Ivor Junior Bird Milford
+      </button>
+      <button type="button" class="btn-persona btn-experiencia" data-id="3">
+        Juan Emmanuel King Quezada
+      </button>
+    </div>
+
+    <div id="detalle-experiencia" class="panel-detalle panel-experiencia"></div>
+  </section>
+
+  <!-- 5. PROYECTOS ANTERIORES -->
+  <section id="proyectos-anteriores" class="seccion-bloque vista-seccion">
+    <h2>Proyectos Anteriores</h2>
+
+    <div class="lista-botones-nombres">
+      <button type="button" class="btn-persona btn-proyecto-previo" data-id="1">
+        Juan Ernesto Pilier Rijo
+      </button>
+      <button type="button" class="btn-persona btn-proyecto-previo" data-id="2">
+        Ivor Junior Bird Milford
+      </button>
+      <button type="button" class="btn-persona btn-proyecto-previo" data-id="3">
+        Juan Emmanuel King Quezada
+      </button>
+    </div>
+
+    <div id="detalle-proyecto-previo" class="panel-detalle panel-proyecto-previo"></div>
+  </section>
+
+  <footer>
+    <span class="texto-footer-movil">Proyecto Final - Tecnología y Servicios de Internet (Sep/Dic - 2026)</span>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const integrantesData = {
+        "1": {
+          nombre: "Juan Ernesto Pilier Rijo",
+          matricula: "10-MISN-2-012",
+          candidatosFoto: [
+            "img/Juan Pilier.jpeg",
+            "Juan Pilier.jpeg",
+            "img/Juan Pilier",
+            "Juan Pilier"
+          ],
+          info: [
+            "En el ITLA me formé en gestión de incidentes de ciberseguridad, hacking con Kali Linux, administración de Windows Server, redes de la información y fundamentos técnicos del computador, lo que me enseñó a analizar vulnerabilidades, responder ante amenazas y administrar sistemas y redes con criterio práctico.",
+            "En el INFOTEP profundicé en redes empresariales y de comunicación de datos (CCNA 1, CCNA 2 y CCNA 3, DataCOM e infraestructura de redes), administración de bases de datos, sistemas operativos Linux, programación en Python y C#, desarrollo de aplicaciones en las nubes, inteligencia artificial y creación de chatbots, además de habilidades gerenciales y facilitación de procesos formativos; todo ello me ha permitido conectar la teoría con la resolución real de problemas técnicos y la construcción de soluciones."
+          ],
+          blog: "https://sites.google.com/view/hack-fox/p%C3%A1gina-principal"
+        },
+        "2": {
+          nombre: "Ivor Junior Bird Milford",
+          matricula: "20-SISN-2-015",
+          candidatosFoto: [
+            "img/Ivor.jpeg",
+            "Ivor.jpeg",
+            "img/Ivor_2.jpeg",
+            "Ivor_2.jpeg",
+            "img/Ivor",
+            "Ivor"
+          ],
+          info: [
+            "Integrante del equipo en el proyecto final de Tecnología y Servicios de Internet, aportando en la organización, revisión y presentación del trabajo grupal."
+          ],
+          blog: "https://ijbmtabaco.blogspot.com/2026/11/el-tabaco-dominicano.html?m=1"
+        },
+        "3": {
+          nombre: "Juan Emmanuel King Quezada",
+          matricula: "18-EIST-2-014",
+          candidatosFoto: [
+            "img/companero3.jpg",
+            "companero3.jpg"
+          ],
+          info: [
+            "Integrante del equipo en el proyecto final de Tecnología y Servicios de Internet, colaborando en el seguimiento, validación y cierre del proyecto."
+          ],
+          blog: "#"
+        }
+      };
+
+      const experienciasData = {
+        "1": {
+          titulo: "Experiencia - Juan Ernesto Pilier Rijo",
+          parrafo:
+            "Trabajar en las animaciones, incorporar al personaje hacker y definir cada una de sus reacciones me exigió probar y ajustar con paciencia para que el movimiento se sintiera natural y acompañara lo que pasa en el juego. Hubo que afinar cómo escribe código y señala el monitor al iniciar la partida, cómo se entristece con lágrima y temblor si el jugador gana, cómo celebra si pierde y cómo se mueven las secciones, paneles y el pie de página sin que nada se vea forzado, dejando el apartado visual con vida y coherencia."
+        },
+        "2": {
+          titulo: "Experiencia - Ivor Junior Bird Milford",
+          parrafo:
+            "Encargarme del diseño visual, los contrastes y la presentación del contenido implicó cuidar que la interfaz resaltara bien, fuera cómoda de leer y mantuviera el orden en cada pantalla. Entre ajustar colores y bordes, escalar el área del juego para que se viera completa y organizar los datos de los integrantes con sus matrículas, fotos, enlaces a los blogs y las experiencias, el trabajo consistió en dar claridad y presencia a todo lo que muestra el sitio."
+        },
+        "3": {
+          titulo: "Experiencia - Juan Emmanuel King Quezada",
+          parrafo:
+            "Construir la estructura general del archivo, la navegación entre secciones y la lógica del juego Número Secreto requirió revisar cada regla con cuidado para que el comportamiento fuera confiable de principio a fin. Desde generar el número aleatorio del 1 al 10 y llevar la cuenta de los tres intentos hasta validar entradas, mostrar las pistas de mayor o menor y controlar cuándo se habilitan o bloquean los botones, la meta fue que todo respondiera sin fallos."
+        }
+      };
+
+      const proyectosAnterioresData = {
+        "1": {
+          titulo: "Proyectos Anteriores - Juan Ernesto Pilier Rijo",
+          proyectos: [
+            {
+              nombre: "Satín Confort",
+              descripcion:
+                "Aplicación de e-commerce para un negocio textil de accesorios y ropa de dormir (gorros satinados, batas, pijamas y coleteros), construida con frontend móvil en Flutter, API REST en Node.js y Express, base de datos PostgreSQL en Railway, despliegue en Vercel y apoyo de Claude Code.",
+              appUrl: "https://satin-confort-backend-bpjypu8xj-juan-5ec8.vercel.app/",
+              appTexto: "Ver aplicación en Vercel",
+              repoUrl: "https://github.com/JuanPilier/satin-confort-backend",
+              repoTexto: "Ver repositorio en GitHub"
+            },
+            {
+              nombre: "Modelo de Inteligencia Artificial — Predicción de Calidad del Vino (.safetensors)",
+              descripcion:
+                "Red neuronal tipo Perceptrón Multicapa (WineMLPModel) desarrollada para predecir la calidad del vino sobre el dataset codesignal/wine-quality de Hugging Face, con capas ocultas de 32 y 16 neuronas, activación ReLU, BatchNorm1d, inicialización Kaiming, entrenamiento con SGD (momentum y Nesterov), pérdida MSELoss y exportación de los pesos entrenados en formato .safetensors.",
+              appUrl: "",
+              appTexto: "",
+              repoUrl: "https://github.com/JuanPilier/wine-quality-mlp-safetensors/tree/main",
+              repoTexto: "Ver repositorio del modelo en GitHub"
+            }
+          ]
+        },
+        "2": {
+          titulo: "Proyectos Anteriores - Ivor Junior Bird Milford",
+          proyectos: [
+            {
+              nombre: "Sin proyectos registrados",
+              descripcion:
+                "Sin proyectos anteriores registrados en este apartado para este integrante.",
+              appUrl: "",
+              appTexto: "",
+              repoUrl: "",
+              repoTexto: ""
+            }
+          ]
+        },
+        "3": {
+          titulo: "Proyectos Anteriores - Juan Emmanuel King Quezada",
+          proyectos: [
+            {
+              nombre: "Sin proyectos registrados",
+              descripcion:
+                "Sin proyectos anteriores registrados en este apartado para este integrante.",
+              appUrl: "",
+              appTexto: "",
+              repoUrl: "",
+              repoTexto: ""
+            }
+          ]
+        }
+      };
+
+      const botonesNav = document.querySelectorAll(".btn-nav");
+      const secciones = document.querySelectorAll(".vista-seccion");
+
+      botonesNav.forEach(function (boton) {
+        boton.addEventListener("click", function () {
+          const destino = boton.getAttribute("data-seccion");
+
+          secciones.forEach(function (sec) {
+            sec.classList.remove("activa");
+          });
+
+          botonesNav.forEach(function (btn) {
+            btn.classList.remove("activo");
+          });
+
+          const seccionActiva = document.getElementById(destino);
+          if (seccionActiva) {
+            seccionActiva.classList.add("activa");
+          }
+          boton.classList.add("activo");
+        });
+      });
+
+      function reactivarAnimacionPanel(panel) {
+        panel.classList.remove("visible");
+        void panel.offsetWidth;
+        panel.classList.add("visible");
+      }
+
+      let integranteAbierto = null;
+      const panelIntegrante = document.getElementById("detalle-integrante");
+      const botonesSobre = document.querySelectorAll(".btn-sobre");
+
+      botonesSobre.forEach(function (boton) {
+        boton.addEventListener("click", function () {
+          const id = boton.getAttribute("data-id");
+
+          if (integranteAbierto === id && panelIntegrante.classList.contains("visible")) {
+            panelIntegrante.classList.remove("visible");
+            boton.classList.remove("activo");
+            integranteAbierto = null;
+            return;
+          }
+
+          botonesSobre.forEach(function (b) {
+            b.classList.remove("activo");
+          });
+          boton.classList.add("activo");
+
+          const persona = integrantesData[id];
+          const parrafosInfo = persona.info.map(function (texto) {
+            return "<p>" + texto + "</p>";
+          }).join("");
+
+          const primeraRuta = persona.candidatosFoto[0];
+          const candidatosEncoded = encodeURIComponent(JSON.stringify(persona.candidatosFoto));
+
+          panelIntegrante.innerHTML =
+            '<div class="detalle-integrante-contenido">' +
+              '<div class="columna-foto-blog">' +
+                '<img src="' + primeraRuta + '" alt="' + persona.nombre + '" data-candidates="' + candidatosEncoded + '" data-cidx="1" onerror="const list=JSON.parse(decodeURIComponent(this.dataset.candidates));const idx=Number(this.dataset.cidx);if(idx<list.length){this.dataset.cidx=idx+1;this.src=list[idx];}">' +
+                '<a href="' + persona.blog + '" target="_blank" rel="noopener noreferrer" class="btn-blog">Ir al Blog</a>' +
+              '</div>' +
+              '<div>' +
+                '<h3>' + persona.nombre + '</h3>' +
+                '<p class="matricula">Matrícula: <strong>' + persona.matricula + '</strong></p>' +
+                parrafosInfo +
+              '</div>' +
+            '</div>';
+
+          reactivarAnimacionPanel(panelIntegrante);
+          integranteAbierto = id;
+        });
+      });
+
+      let experienciaAbierta = null;
+      const panelExperiencia = document.getElementById("detalle-experiencia");
+      const botonesExperiencias = document.querySelectorAll(".btn-experiencia");
+
+      botonesExperiencias.forEach(function (boton) {
+        boton.addEventListener("click", function () {
+          const id = boton.getAttribute("data-id");
+
+          if (experienciaAbierta === id && panelExperiencia.classList.contains("visible")) {
+            panelExperiencia.classList.remove("visible");
+            boton.classList.remove("activo");
+            experienciaAbierta = null;
+            return;
+          }
+
+          botonesExperiencias.forEach(function (b) {
+            b.classList.remove("activo");
+          });
+          boton.classList.add("activo");
+
+          const exp = experienciasData[id];
+          panelExperiencia.innerHTML = "<h3>" + exp.titulo + "</h3><p>" + exp.parrafo + "</p>";
+          reactivarAnimacionPanel(panelExperiencia);
+          experienciaAbierta = id;
+        });
+      });
+
+      let proyectoPrevioAbierto = null;
+      const panelProyectoPrevio = document.getElementById("detalle-proyecto-previo");
+      const botonesProyectosPrevios = document.querySelectorAll(".btn-proyecto-previo");
+
+      botonesProyectosPrevios.forEach(function (boton) {
+        boton.addEventListener("click", function () {
+          const id = boton.getAttribute("data-id");
+
+          if (proyectoPrevioAbierto === id && panelProyectoPrevio.classList.contains("visible")) {
+            panelProyectoPrevio.classList.remove("visible");
+            boton.classList.remove("activo");
+            proyectoPrevioAbierto = null;
+            return;
+          }
+
+          botonesProyectosPrevios.forEach(function (b) {
+            b.classList.remove("activo");
+          });
+          boton.classList.add("activo");
+
+          const item = proyectosAnterioresData[id];
+          const fichasHtml = item.proyectos.map(function (proy) {
+            const botonApp = proy.appUrl
+              ? '<a href="' + proy.appUrl + '" target="_blank" rel="noopener noreferrer" class="enlace-repo">' + proy.appTexto + '</a>'
+              : '';
+            const botonRepo = proy.repoUrl
+              ? '<a href="' + proy.repoUrl + '" target="_blank" rel="noopener noreferrer" class="enlace-repo secundario">' + proy.repoTexto + '</a>'
+              : '';
+            const grupoBotones = (botonApp || botonRepo)
+              ? '<div class="grupo-enlaces-proyecto">' + botonApp + botonRepo + '</div>'
+              : '';
+
+            return (
+              '<div class="ficha-proyecto-previo">' +
+                '<h4>' + proy.nombre + '</h4>' +
+                '<p>' + proy.descripcion + '</p>' +
+                grupoBotones +
+              '</div>'
+            );
+          }).join("");
+
+          panelProyectoPrevio.innerHTML = "<h3>" + item.titulo + "</h3>" + fichasHtml;
+          reactivarAnimacionPanel(panelProyectoPrevio);
+          proyectoPrevioAbierto = id;
+        });
+      });
+
+      let numeroSecreto = null;
+      let intentosRestantes = 3;
+      let timerEstadoHacker = null;
+
+      const introJuego = document.getElementById("intro-juego");
+      const btnIniciarPartida = document.getElementById("btn-iniciar-partida");
+      const escenaHacker = document.getElementById("escena-hacker");
+      const estadoHacker = document.getElementById("estado-hacker");
+      const inputNumero = document.getElementById("input-numero");
+      const mensajeJuego = document.getElementById("mensaje-juego");
+      const contadorIntentos = document.getElementById("contador-intentos");
+      const btnIntentar = document.getElementById("btn-intentar");
+      const btnReiniciar = document.getElementById("btn-reiniciar");
+      const cajaJuego = document.getElementById("caja-juego");
+      const zonaCelebracion = document.getElementById("zona-celebracion");
+      const carabelaBurla = document.getElementById("carabela-burla");
+
+      function reproducirAnimacionHacker() {
+        clearTimeout(timerEstadoHacker);
+        escenaHacker.classList.remove("modo-ganar", "modo-perder", "modo-inicio");
+        void escenaHacker.offsetWidth;
+        escenaHacker.classList.add("modo-inicio");
+        estadoHacker.textContent = "💻 Introduciendo código y generando el número secreto...";
+
+        timerEstadoHacker = setTimeout(function () {
+          estadoHacker.textContent = "👉 ¡Listo en pantalla! Intenta adivinarlo 😊";
+        }, 1850);
+      }
+
+      function hackerTristePorDerrotaDelHacker() {
+        clearTimeout(timerEstadoHacker);
+        escenaHacker.classList.remove("modo-inicio", "modo-perder", "modo-ganar");
+        void escenaHacker.offsetWidth;
+        escenaHacker.classList.add("modo-ganar");
+        estadoHacker.textContent = "😢 ¡No puede ser! Adivinaste mi código secreto...";
+      }
+
+      function hackerFelizPorVictoriaDelHacker() {
+        clearTimeout(timerEstadoHacker);
+        escenaHacker.classList.remove("modo-inicio", "modo-ganar", "modo-perder");
+        void escenaHacker.offsetWidth;
+        escenaHacker.classList.add("modo-perder");
+        estadoHacker.textContent = "😄 ¡Siii! ¡Mi código quedó a salvo y tú fallaste!";
+      }
+
+      btnIniciarPartida.addEventListener("click", function () {
+        introJuego.classList.add("oculto");
+        cajaJuego.classList.add("visible");
+        iniciarJuego();
+      });
+
+      function activarCelebracionGanar() {
+        zonaCelebracion.innerHTML = "";
+        const iconos = ["🎆", "🎉", "✨", "🏆", "🎊", "🎇"];
+
+        for (let i = 0; i < iconos.length; i++) {
+          const span = document.createElement("span");
+          span.className = "pieza-celebracion";
+          span.textContent = iconos[i];
+          span.style.animationDelay = (i * 0.14) + "s";
+          zonaCelebracion.appendChild(span);
+        }
+      }
+
+      function limpiarCelebracion() {
+        zonaCelebracion.innerHTML = "";
+      }
+
+      function iniciarJuego() {
+        numeroSecreto = Math.floor(Math.random() * 10) + 1;
+        intentosRestantes = 3;
+
+        contadorIntentos.textContent = intentosRestantes;
+        mensajeJuego.textContent = "";
+        inputNumero.value = "";
+        inputNumero.disabled = false;
+        btnIntentar.disabled = false;
+        btnReiniciar.disabled = true;
+
+        cajaJuego.classList.remove("ganador", "perdedor");
+        carabelaBurla.classList.remove("activa");
+        limpiarCelebracion();
+        reproducirAnimacionHacker();
+        inputNumero.focus();
+      }
+
+      function verificarIntento() {
+        const valorTexto = inputNumero.value.trim();
+
+        if (valorTexto === "") {
+          mensajeJuego.textContent = "⚠️ Debes ingresar un número.";
+          return;
+        }
+
+        const numeroUsuario = parseInt(valorTexto, 10);
+
+        if (isNaN(numeroUsuario) || numeroUsuario < 1 || numeroUsuario > 10) {
+          mensajeJuego.textContent = "⚠️ Ingresa un número válido del 1 al 10.";
+          inputNumero.value = "";
+          return;
+        }
+
+        intentosRestantes--;
+        contadorIntentos.textContent = intentosRestantes;
+        inputNumero.value = "";
+
+        if (numeroUsuario === numeroSecreto) {
+          mensajeJuego.textContent = "¡Felicidades! Adivinaste el número secreto (" + numeroSecreto + ").";
+          cajaJuego.classList.add("ganador");
+          carabelaBurla.classList.remove("activa");
+          activarCelebracionGanar();
+          hackerTristePorDerrotaDelHacker();
+          finalizarPartida();
+          return;
+        }
+
+        if (intentosRestantes === 0) {
+          mensajeJuego.textContent = "Has perdido. El número secreto era " + numeroSecreto + ".";
+          cajaJuego.classList.add("perdedor");
+          limpiarCelebracion();
+          carabelaBurla.classList.add("activa");
+          hackerFelizPorVictoriaDelHacker();
+          finalizarPartida();
+          return;
+        }
+
+        if (numeroUsuario < numeroSecreto) {
+          mensajeJuego.textContent = "El número secreto es mayor.";
+        } else {
+          mensajeJuego.textContent = "El número secreto es menor.";
+        }
+
+        inputNumero.focus();
+      }
+
+      function finalizarPartida() {
+        inputNumero.disabled = true;
+        btnIntentar.disabled = true;
+        btnReiniciar.disabled = false;
+      }
+
+      btnIntentar.addEventListener("click", verificarIntento);
+      btnReiniciar.addEventListener("click", iniciarJuego);
+    });
+  </script>
+</body>
+</html>
