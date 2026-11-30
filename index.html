@@ -92,6 +92,12 @@
       gap: 0.85rem;
     }
 
+    .menu-desplegable {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
     .btn-nav {
       background-color: #0b1a13;
       color: #a7f3d0;
@@ -118,6 +124,50 @@
       border-color: #00ff88;
       transform: translateY(-1px);
       box-shadow: 0 0 16px rgba(0, 255, 136, 0.55);
+    }
+
+    .submenu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 0.45rem);
+      left: 50%;
+      transform: translateX(-50%);
+      min-width: 260px;
+      background-color: rgba(7, 16, 12, 0.98);
+      border: 1px solid #00ff88;
+      border-radius: 9px;
+      padding: 0.45rem;
+      flex-direction: column;
+      gap: 0.35rem;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.6), 0 0 16px rgba(0, 255, 136, 0.2);
+      z-index: 200;
+    }
+
+    .menu-desplegable.abierto .submenu {
+      display: flex;
+      animation: panelRevelado 0.2s ease forwards;
+    }
+
+    .btn-subitem {
+      width: 100%;
+      text-align: left;
+      background-color: #0b1c14;
+      color: #d1fae5;
+      text-decoration: none;
+      border: 1px solid rgba(31, 111, 74, 0.7);
+      padding: 0.58rem 0.9rem;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn-subitem:hover,
+    .btn-subitem.activo {
+      background-color: #00ff88;
+      color: #041209;
+      border-color: #00ff88;
     }
 
     .seccion-bloque {
@@ -217,7 +267,7 @@
       color: #d1fae5;
     }
 
-    /* Tarjetas de integrantes (sin foto inicial, solo nombre y botón Sobre Mí) */
+    /* Tarjetas de integrantes */
     .lista-integrantes {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -333,7 +383,7 @@
       gap: 1.9rem;
     }
 
-    .columna-foto-blog {
+    .columna-foto-integrante {
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -345,7 +395,7 @@
       padding: 1rem;
     }
 
-    .columna-foto-blog img {
+    .columna-foto-integrante img {
       width: 100%;
       max-width: 190px;
       height: 245px;
@@ -358,29 +408,9 @@
       transition: transform 0.28s ease, box-shadow 0.28s ease;
     }
 
-    .columna-foto-blog img:hover {
+    .columna-foto-integrante img:hover {
       transform: scale(1.03);
       box-shadow: 0 0 22px rgba(0, 255, 136, 0.55);
-    }
-
-    .btn-blog {
-      display: inline-block;
-      margin-top: 1.1rem;
-      background-color: #00e676;
-      color: #041009;
-      border: 1px solid #00ff88;
-      text-decoration: none;
-      padding: 0.65rem 1.25rem;
-      border-radius: 7px;
-      font-weight: bold;
-      text-align: center;
-      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .btn-blog:hover {
-      transform: translateY(-2px);
-      background-color: #00ff88;
-      box-shadow: 0 0 14px rgba(0, 255, 136, 0.55);
     }
 
     .detalle-integrante-contenido h3 {
@@ -1040,6 +1070,22 @@
       .botones-juego {
         flex-direction: column;
       }
+
+      .submenu {
+        position: static;
+        transform: none;
+        width: 100%;
+        margin-top: 0.35rem;
+      }
+
+      .menu-desplegable {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .menu-desplegable > .btn-nav {
+        width: 100%;
+      }
     }
   </style>
 </head>
@@ -1049,9 +1095,35 @@
     <nav class="botones-arriba">
       <button type="button" class="btn-nav activo" data-seccion="inicio">Inicio</button>
       <button type="button" class="btn-nav" data-seccion="integrantes">Integrantes</button>
-      <button type="button" class="btn-nav" data-seccion="juego-secreto">🎮 Juego</button>
+
+      <div class="menu-desplegable">
+        <button type="button" class="btn-nav btn-menu-padre" data-padres="juego-secreto,proyectos-anteriores">
+          Proyectos ▾
+        </button>
+        <div class="submenu">
+          <button type="button" class="btn-subitem" data-seccion="juego-secreto">Proyecto Final (Juego)</button>
+          <button type="button" class="btn-subitem" data-seccion="proyectos-anteriores">Proyectos Anteriores</button>
+        </div>
+      </div>
+
       <button type="button" class="btn-nav" data-seccion="experiencias">Experiencias</button>
-      <button type="button" class="btn-nav" data-seccion="proyectos-anteriores">Proyectos Anteriores</button>
+
+      <div class="menu-desplegable">
+        <button type="button" class="btn-nav btn-menu-padre">
+          Blog ▾
+        </button>
+        <div class="submenu">
+          <a href="https://sites.google.com/view/hack-fox/p%C3%A1gina-principal" target="_blank" rel="noopener noreferrer" class="btn-subitem">
+            Blog - Juan Ernesto Pilier Rijo
+          </a>
+          <a href="https://ijbmtabaco.blogspot.com/2026/11/el-tabaco-dominicano.html?m=1" target="_blank" rel="noopener noreferrer" class="btn-subitem">
+            Blog - Ivor Junior Bird Milford
+          </a>
+          <a href="https://sites.google.com/view/rdtechnoticias/inicio" target="_blank" rel="noopener noreferrer" class="btn-subitem">
+            Blog - Juan Emmanuel King Quezada
+          </a>
+        </div>
+      </div>
     </nav>
   </header>
 
@@ -1109,9 +1181,9 @@
     <div id="detalle-integrante" class="panel-detalle"></div>
   </section>
 
-  <!-- 3. JUEGO -->
+  <!-- 3. PROYECTO FINAL (JUEGO) -->
   <section id="juego-secreto" class="seccion-bloque vista-seccion">
-    <h2>🎮 Juego: Número Secreto 🎯</h2>
+    <h2>🎮 Proyecto Final: Número Secreto 🎯</h2>
 
     <div class="marco-zoom-juego">
       <div class="intro-juego" id="intro-juego">
@@ -1259,8 +1331,7 @@
           info: [
             "En el ITLA me formé en gestión de incidentes de ciberseguridad, hacking con Kali Linux, administración de Windows Server, redes de la información y fundamentos técnicos del computador, lo que me enseñó a analizar vulnerabilidades, responder ante amenazas y administrar sistemas y redes con criterio práctico.",
             "En el INFOTEP profundicé en redes empresariales y de comunicación de datos (CCNA 1, CCNA 2 y CCNA 3, DataCOM e infraestructura de redes), administración de bases de datos, sistemas operativos Linux, programación en Python y C#, desarrollo de aplicaciones en las nubes, inteligencia artificial y creación de chatbots, además de habilidades gerenciales y facilitación de procesos formativos; todo ello me ha permitido conectar la teoría con la resolución real de problemas técnicos y la construcción de soluciones."
-          ],
-          blog: "https://sites.google.com/view/hack-fox/p%C3%A1gina-principal"
+          ]
         },
         "2": {
           nombre: "Ivor Junior Bird Milford",
@@ -1276,8 +1347,7 @@
           info: [
             "Comerciante dedicado al área del tabaco y estudiante de ingeniería, apasionado por la tradición, el cultivo y la cultura tabacalera de la República Dominicana.",
             "En su blog comparte información sobre la historia y el valor del tabaco dominicano, integrando su experiencia comercial con el uso de herramientas digitales para dar a conocer este sector."
-          ],
-          blog: "https://ijbmtabaco.blogspot.com/2026/11/el-tabaco-dominicano.html?m=1"
+          ]
         },
         "3": {
           nombre: "Juan Emmanuel King Quezada",
@@ -1291,8 +1361,7 @@
           info: [
             "Estudiante de Ingeniería en Sistemas apasionado por la tecnología, la innovación, la ciberseguridad y la inteligencia artificial. Creador de RD TECH Noticias para compartir actualidad tecnológica y cultura digital en República Dominicana.",
             "Aficionado al baloncesto y al softball, valores que refuerzan su disciplina y trabajo en equipo, con el objetivo de seguir creciendo en tecnología y seguridad informática aportando información útil."
-          ],
-          blog: "https://sites.google.com/view/rdtechnoticias/inicio"
+          ]
         }
       };
 
@@ -1368,27 +1437,82 @@
         }
       };
 
-      const botonesNav = document.querySelectorAll(".btn-nav");
+      const botonesSeccion = document.querySelectorAll("[data-seccion]");
+      const botonesNavPrincipales = document.querySelectorAll("header .btn-nav");
+      const botonesSubitem = document.querySelectorAll(".btn-subitem");
       const secciones = document.querySelectorAll(".vista-seccion");
+      const menusDesplegables = document.querySelectorAll(".menu-desplegable");
 
-      botonesNav.forEach(function (boton) {
-        boton.addEventListener("click", function () {
-          const destino = boton.getAttribute("data-seccion");
-
-          secciones.forEach(function (sec) {
-            sec.classList.remove("activa");
-          });
-
-          botonesNav.forEach(function (btn) {
-            btn.classList.remove("activo");
-          });
-
-          const seccionActiva = document.getElementById(destino);
-          if (seccionActiva) {
-            seccionActiva.classList.add("activa");
-          }
-          boton.classList.add("activo");
+      function cerrarTodosLosMenus() {
+        menusDesplegables.forEach(function (menu) {
+          menu.classList.remove("abierto");
         });
+      }
+
+      function mostrarSeccion(destino) {
+        secciones.forEach(function (sec) {
+          sec.classList.remove("activa");
+        });
+
+        botonesNavPrincipales.forEach(function (btn) {
+          btn.classList.remove("activo");
+        });
+
+        botonesSubitem.forEach(function (sub) {
+          sub.classList.remove("activo");
+        });
+
+        const seccionActiva = document.getElementById(destino);
+        if (seccionActiva) {
+          seccionActiva.classList.add("activa");
+        }
+
+        botonesSeccion.forEach(function (el) {
+          if (el.getAttribute("data-seccion") === destino) {
+            el.classList.add("activo");
+          }
+        });
+
+        document.querySelectorAll(".btn-menu-padre[data-padres]").forEach(function (padreBtn) {
+          const listaPadres = (padreBtn.getAttribute("data-padres") || "").split(",");
+          if (listaPadres.includes(destino)) {
+            padreBtn.classList.add("activo");
+          }
+        });
+      }
+
+      botonesSeccion.forEach(function (elemento) {
+        elemento.addEventListener("click", function () {
+          const destino = elemento.getAttribute("data-seccion");
+          if (destino) {
+            mostrarSeccion(destino);
+            cerrarTodosLosMenus();
+          }
+        });
+      });
+
+      document.querySelectorAll(".btn-menu-padre").forEach(function (padreBtn) {
+        padreBtn.addEventListener("click", function (event) {
+          event.stopPropagation();
+          const contenedor = padreBtn.closest(".menu-desplegable");
+          const yaEstabaAbierto = contenedor.classList.contains("abierto");
+          cerrarTodosLosMenus();
+          if (!yaEstabaAbierto) {
+            contenedor.classList.add("abierto");
+          }
+        });
+      });
+
+      document.querySelectorAll(".submenu a.btn-subitem").forEach(function (enlaceBlog) {
+        enlaceBlog.addEventListener("click", function () {
+          cerrarTodosLosMenus();
+        });
+      });
+
+      document.addEventListener("click", function (event) {
+        if (!event.target.closest(".menu-desplegable")) {
+          cerrarTodosLosMenus();
+        }
       });
 
       function reactivarAnimacionPanel(panel) {
@@ -1427,9 +1551,8 @@
 
           panelIntegrante.innerHTML =
             '<div class="detalle-integrante-contenido">' +
-              '<div class="columna-foto-blog">' +
+              '<div class="columna-foto-integrante">' +
                 '<img src="' + primeraRuta + '" alt="' + persona.nombre + '" data-candidates="' + candidatosEncoded + '" data-cidx="1" onerror="const list=JSON.parse(decodeURIComponent(this.dataset.candidates));const idx=Number(this.dataset.cidx);if(idx<list.length){this.dataset.cidx=idx+1;this.src=list[idx];}">' +
-                '<a href="' + persona.blog + '" target="_blank" rel="noopener noreferrer" class="btn-blog">Ir al Blog</a>' +
               '</div>' +
               '<div>' +
                 '<h3>' + persona.nombre + '</h3>' +
