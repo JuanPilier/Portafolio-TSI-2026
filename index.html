@@ -194,7 +194,6 @@
       text-shadow: 0 0 14px rgba(0, 255, 136, 0.32);
     }
 
-    /* Inicio */
     .caja-proposito {
       position: relative;
       overflow: hidden;
@@ -267,7 +266,6 @@
       color: #d1fae5;
     }
 
-    /* Tarjetas de integrantes */
     .lista-integrantes {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -326,7 +324,6 @@
       box-shadow: 0 0 16px rgba(56, 189, 248, 0.5);
     }
 
-    /* Botones de experiencias y proyectos anteriores */
     .lista-botones-nombres {
       display: flex;
       justify-content: center;
@@ -362,7 +359,6 @@
       box-shadow: 0 0 18px rgba(0, 255, 136, 0.45);
     }
 
-    /* Paneles internos de detalle */
     .panel-detalle {
       background: linear-gradient(155deg, rgba(11, 24, 18, 0.97) 0%, rgba(5, 11, 8, 0.99) 100%);
       border: 1px solid #00ff88;
@@ -440,7 +436,6 @@
       font-size: 0.94rem;
     }
 
-    /* Proyectos Anteriores */
     .panel-proyecto-previo h3 {
       color: #00ff88;
       margin-bottom: 0.95rem;
@@ -506,15 +501,52 @@
       box-shadow: 0 0 14px rgba(56, 189, 248, 0.35);
     }
 
-    /* Sección del juego escalada al 80% y compactada */
     #juego-secreto.seccion-bloque {
       margin: 0.8rem auto 1.2rem;
       padding: 0 1rem;
     }
 
-    #juego-secreto h2 {
-      font-size: 1.45rem;
+    .cabecera-juego {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
       margin-bottom: 0.7rem;
+    }
+
+    #juego-secreto .cabecera-juego h2 {
+      font-size: 1.45rem;
+      margin-bottom: 0;
+    }
+
+    .btn-musica-juego {
+      background-color: #0b1c14;
+      color: #6ee7b7;
+      border: 1px solid #00ff88;
+      padding: 0.36rem 0.78rem;
+      border-radius: 999px;
+      font-weight: bold;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-musica-juego:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 12px rgba(0, 255, 136, 0.35);
+    }
+
+    .btn-musica-juego.activa {
+      background-color: #00ff88;
+      color: #041209;
+      box-shadow: 0 0 14px rgba(0, 255, 136, 0.5);
+    }
+
+    .btn-musica-juego.silenciada {
+      background-color: #151917;
+      color: #94a3b8;
+      border-color: #475569;
     }
 
     .marco-zoom-juego {
@@ -533,7 +565,6 @@
       }
     }
 
-    /* Pantalla previa del juego */
     .intro-juego {
       max-width: 540px;
       margin: 0 auto;
@@ -594,7 +625,6 @@
       box-shadow: 0 0 14px rgba(0, 255, 136, 0.55);
     }
 
-    /* Escena animada del hacker */
     .escena-hacker {
       position: relative;
       z-index: 3;
@@ -823,7 +853,6 @@
       }
     }
 
-    /* Juego */
     .contenedor-juego {
       position: relative;
       overflow: hidden;
@@ -1014,7 +1043,6 @@
       font-size: 0.92rem;
     }
 
-    /* Experiencias */
     .panel-experiencia h3 {
       color: #00ff88;
       margin-bottom: 0.95rem;
@@ -1127,7 +1155,6 @@
     </nav>
   </header>
 
-  <!-- 1. INICIO -->
   <section id="inicio" class="seccion-bloque vista-seccion activa">
     <div class="caja-proposito">
       <h1>Portafolio Web y Proyecto Final - TSI</h1>
@@ -1157,7 +1184,6 @@
     </div>
   </section>
 
-  <!-- 2. INTEGRANTES -->
   <section id="integrantes" class="seccion-bloque vista-seccion">
     <h2>Integrantes</h2>
 
@@ -1181,9 +1207,13 @@
     <div id="detalle-integrante" class="panel-detalle"></div>
   </section>
 
-  <!-- 3. PROYECTO FINAL (JUEGO) -->
   <section id="juego-secreto" class="seccion-bloque vista-seccion">
-    <h2>🎮 Proyecto Final: Número Secreto 🎯</h2>
+    <div class="cabecera-juego">
+      <h2>🎮 Proyecto Final: Número Secreto 🎯</h2>
+      <button type="button" class="btn-musica-juego silenciada" id="btn-musica-juego" aria-pressed="false">
+        🔇 Música: OFF
+      </button>
+    </div>
 
     <div class="marco-zoom-juego">
       <div class="intro-juego" id="intro-juego">
@@ -1274,7 +1304,6 @@
     </div>
   </section>
 
-  <!-- 4. EXPERIENCIAS -->
   <section id="experiencias" class="seccion-bloque vista-seccion">
     <h2>Experiencias</h2>
 
@@ -1293,7 +1322,6 @@
     <div id="detalle-experiencia" class="panel-detalle panel-experiencia"></div>
   </section>
 
-  <!-- 5. PROYECTOS ANTERIORES -->
   <section id="proyectos-anteriores" class="seccion-bloque vista-seccion">
     <h2>Proyectos Anteriores</h2>
 
@@ -1437,6 +1465,181 @@
         }
       };
 
+      const btnMusicaJuego = document.getElementById("btn-musica-juego");
+      let audioCtx = null;
+      let timerSecuencia = null;
+      let pasoSecuencia = 0;
+      let musicaActiva = false;
+      let silenciadaPorUsuario = false;
+
+      const patronArpegio = [
+        220.00, 261.63, 329.63, 440.00, 329.63, 261.63, 329.63, 392.00,
+        174.61, 220.00, 261.63, 349.23, 261.63, 220.00, 261.63, 329.63,
+        130.81, 196.00, 261.63, 329.63, 261.63, 196.00, 246.94, 293.66,
+        196.00, 246.94, 293.66, 392.00, 293.66, 246.94, 329.63, 392.00
+      ];
+
+      const patronBajo = [
+        110.00, 0, 110.00, 0, 110.00, 0, 98.00, 0,
+        87.31,  0, 87.31,  0, 87.31,  0, 82.41, 0,
+        65.41,  0, 65.41,  0, 65.41,  0, 73.42, 0,
+        98.00,  0, 98.00,  0, 98.00,  0, 103.83, 0
+      ];
+
+      function actualizarBotonMusica() {
+        if (!btnMusicaJuego) return;
+        if (musicaActiva) {
+          btnMusicaJuego.textContent = "🔊 Música: ON";
+          btnMusicaJuego.classList.add("activa");
+          btnMusicaJuego.classList.remove("silenciada");
+          btnMusicaJuego.setAttribute("aria-pressed", "true");
+        } else {
+          btnMusicaJuego.textContent = "🔇 Música: OFF";
+          btnMusicaJuego.classList.remove("activa");
+          btnMusicaJuego.classList.add("silenciada");
+          btnMusicaJuego.setAttribute("aria-pressed", "false");
+        }
+      }
+
+      async function asegurarAudioContext() {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return null;
+        if (!audioCtx) {
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === "suspended") {
+          try {
+            await audioCtx.resume();
+          } catch (e) {
+            return null;
+          }
+        }
+        return audioCtx.state === "running" ? audioCtx : null;
+      }
+
+      function reproducirNota(frecuencia, duracion, tipoOnda, volumen, filtroCutoff) {
+        if (!audioCtx || audioCtx.state !== "running" || !frecuencia) return;
+        const ahora = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const filtro = audioCtx.createBiquadFilter();
+        const gain = audioCtx.createGain();
+
+        osc.type = tipoOnda;
+        osc.frequency.setValueAtTime(frecuencia, ahora);
+
+        filtro.type = "lowpass";
+        filtro.frequency.setValueAtTime(filtroCutoff || 2200, ahora);
+
+        gain.gain.setValueAtTime(0.001, ahora);
+        gain.gain.exponentialRampToValueAtTime(volumen, ahora + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0005, ahora + duracion);
+
+        osc.connect(filtro);
+        filtro.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(ahora);
+        osc.stop(ahora + duracion + 0.02);
+      }
+
+      function reproducirPulsoRitmo(esFuerte) {
+        if (!audioCtx || audioCtx.state !== "running") return;
+        const ahora = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(esFuerte ? 140 : 115, ahora);
+        osc.frequency.exponentialRampToValueAtTime(45, ahora + 0.09);
+
+        gain.gain.setValueAtTime(esFuerte ? 0.12 : 0.07, ahora);
+        gain.gain.exponentialRampToValueAtTime(0.0005, ahora + 0.1);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(ahora);
+        osc.stop(ahora + 0.11);
+      }
+
+      async function iniciarMusicaJuego() {
+        if (silenciadaPorUsuario) {
+          actualizarBotonMusica();
+          return;
+        }
+        if (timerSecuencia) {
+          clearInterval(timerSecuencia);
+          timerSecuencia = null;
+        }
+        const ctx = await asegurarAudioContext();
+        if (!ctx) {
+          musicaActiva = false;
+          actualizarBotonMusica();
+          return;
+        }
+
+        musicaActiva = true;
+        actualizarBotonMusica();
+
+        const intervaloMs = 175;
+
+        const tick = function () {
+          if (!musicaActiva || !audioCtx || audioCtx.state !== "running") return;
+          const idx = pasoSecuencia % patronArpegio.length;
+          const notaLead = patronArpegio[idx];
+          const notaBass = patronBajo[idx];
+
+          reproducirNota(notaLead, 0.16, "sawtooth", 0.055, 2200);
+          if (notaBass) {
+            reproducirNota(notaBass, 0.22, "triangle", 0.12, 650);
+          }
+          if (idx % 4 === 0) {
+            reproducirPulsoRitmo(true);
+          } else if (idx % 4 === 2) {
+            reproducirPulsoRitmo(false);
+          }
+
+          pasoSecuencia++;
+        };
+
+        tick();
+        timerSecuencia = setInterval(tick, intervaloMs);
+      }
+
+      function detenerMusicaJuego(resetPaso) {
+        if (timerSecuencia) {
+          clearInterval(timerSecuencia);
+          timerSecuencia = null;
+        }
+        musicaActiva = false;
+        if (resetPaso) {
+          pasoSecuencia = 0;
+        }
+        actualizarBotonMusica();
+      }
+
+      if (btnMusicaJuego) {
+        btnMusicaJuego.addEventListener("click", async function () {
+          if (musicaActiva) {
+            silenciadaPorUsuario = true;
+            detenerMusicaJuego(false);
+          } else {
+            silenciadaPorUsuario = false;
+            const enJuego = document.getElementById("juego-secreto").classList.contains("activa");
+            const partidaIniciada = document.getElementById("caja-juego").classList.contains("visible");
+            if (enJuego && partidaIniciada) {
+              await iniciarMusicaJuego();
+            } else {
+              const ctx = await asegurarAudioContext();
+              if (ctx) {
+                reproducirNota(261.63, 0.16, "triangle", 0.12, 1800);
+                setTimeout(function () { reproducirNota(329.63, 0.18, "triangle", 0.12, 1800); }, 95);
+              }
+            }
+          }
+        });
+      }
+
       const botonesSeccion = document.querySelectorAll("[data-seccion]");
       const botonesNavPrincipales = document.querySelectorAll("header .btn-nav");
       const botonesSubitem = document.querySelectorAll(".btn-subitem");
@@ -1450,6 +1653,12 @@
       }
 
       function mostrarSeccion(destino) {
+        if (destino !== "juego-secreto") {
+          detenerMusicaJuego(false);
+        } else if (document.getElementById("caja-juego").classList.contains("visible")) {
+          iniciarMusicaJuego();
+        }
+
         secciones.forEach(function (sec) {
           sec.classList.remove("activa");
         });
@@ -1685,10 +1894,10 @@
         estadoHacker.textContent = "😄 ¡Siii! ¡Mi código quedó a salvo y tú fallaste!";
       }
 
-      btnIniciarPartida.addEventListener("click", function () {
+      btnIniciarPartida.addEventListener("click", async function () {
         introJuego.classList.add("oculto");
         cajaJuego.classList.add("visible");
-        iniciarJuego();
+        await iniciarJuego();
       });
 
       function activarCelebracionGanar() {
@@ -1708,7 +1917,7 @@
         zonaCelebracion.innerHTML = "";
       }
 
-      function iniciarJuego() {
+      async function iniciarJuego() {
         numeroSecreto = Math.floor(Math.random() * 10) + 1;
         intentosRestantes = 3;
 
@@ -1723,6 +1932,7 @@
         carabelaBurla.classList.remove("activa");
         limpiarCelebracion();
         reproducirAnimacionHacker();
+        await iniciarMusicaJuego();
         inputNumero.focus();
       }
 
@@ -1752,6 +1962,7 @@
           carabelaBurla.classList.remove("activa");
           activarCelebracionGanar();
           hackerTristePorDerrotaDelHacker();
+          detenerMusicaJuego(false);
           finalizarPartida();
           return;
         }
@@ -1762,6 +1973,7 @@
           limpiarCelebracion();
           carabelaBurla.classList.add("activa");
           hackerFelizPorVictoriaDelHacker();
+          detenerMusicaJuego(false);
           finalizarPartida();
           return;
         }
