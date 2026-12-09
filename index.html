@@ -89,7 +89,7 @@
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 0.85rem;
+      gap: 0.75rem;
     }
 
     .menu-desplegable {
@@ -103,10 +103,10 @@
       color: #a7f3d0;
       text-decoration: none;
       border: 1px solid #1f6f4a;
-      padding: 0.62rem 1.25rem;
+      padding: 0.58rem 1.05rem;
       border-radius: 7px;
       font-weight: bold;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       cursor: pointer;
       transition: transform 0.22s ease, background-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
     }
@@ -231,6 +231,7 @@
       padding: 0.85rem 1.1rem;
       border-radius: 0 8px 8px 0;
       color: #dcfce7;
+      text-align: justify;
     }
 
     .grid-proposito {
@@ -264,64 +265,7 @@
 
     .item-proposito p {
       color: #d1fae5;
-    }
-
-    .lista-integrantes {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.15rem;
-      margin-bottom: 1.6rem;
-    }
-
-    .tarjeta-selector-integrante {
-      background: linear-gradient(180deg, #0c1d15 0%, #07110c 100%);
-      border: 1px solid #1d6b47;
-      border-radius: 12px;
-      padding: 1.35rem 1.1rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 0.9rem;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .tarjeta-selector-integrante:hover {
-      transform: translateY(-5px);
-      border-color: #00ff88;
-      box-shadow: 0 10px 22px rgba(0, 255, 136, 0.16);
-    }
-
-    .nombre-selector {
-      color: #f0fdf4;
-      font-weight: bold;
-      font-size: 1rem;
-    }
-
-    .btn-sobre {
-      background-color: #00e676;
-      color: #041009;
-      border: 1px solid #00ff88;
-      padding: 0.58rem 1.25rem;
-      border-radius: 7px;
-      font-weight: bold;
-      font-size: 0.92rem;
-      cursor: pointer;
-      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .btn-sobre:hover {
-      transform: scale(1.04);
-      background-color: #00ff88;
-      box-shadow: 0 0 14px rgba(0, 255, 136, 0.45);
-    }
-
-    .btn-sobre.activo {
-      background-color: #38bdf8;
-      border-color: #7dd3fc;
-      color: #041018;
-      box-shadow: 0 0 16px rgba(56, 189, 248, 0.5);
+      text-align: justify;
     }
 
     .lista-botones-nombres {
@@ -422,6 +366,7 @@
       padding: 0.7rem 0.9rem;
       border-radius: 8px;
       border-left: 2px solid rgba(74, 222, 128, 0.45);
+      text-align: justify;
     }
 
     .matricula {
@@ -434,6 +379,62 @@
       padding: 0.35rem 0.75rem !important;
       border-radius: 6px !important;
       font-size: 0.94rem;
+      text-align: left !important;
+    }
+
+    .acciones-integrante {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.1rem;
+    }
+
+    .btn-integrante-tab {
+      background: linear-gradient(180deg, #0b1e16 0%, #07130d 100%);
+      color: #6ee7b7;
+      border: 1px solid #1f6f4a;
+      padding: 0.65rem 1.15rem;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-integrante-tab:hover {
+      transform: translateY(-2px);
+      border-color: #00ff88;
+      color: #00ff88;
+      box-shadow: 0 5px 14px rgba(0, 255, 136, 0.2);
+    }
+
+    .btn-integrante-tab.activo {
+      background: linear-gradient(135deg, #00ff88 0%, #34d399 100%);
+      color: #041209;
+      border-color: #00ff88;
+      box-shadow: 0 0 15px rgba(0, 255, 136, 0.42);
+    }
+
+    .subpanel-integrante {
+      display: none;
+      margin-top: 1.2rem;
+      background-color: rgba(4, 10, 7, 0.75);
+      border: 1px solid rgba(0, 255, 136, 0.35);
+      border-radius: 10px;
+      padding: 1.15rem 1.25rem;
+    }
+
+    .subpanel-integrante.visible {
+      display: block;
+      animation: panelRevelado 0.25s ease forwards;
+    }
+
+    .subpanel-integrante h4.titulo-subpanel {
+      color: #00ff88;
+      font-size: 1.08rem;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid rgba(0, 255, 136, 0.25);
     }
 
     .panel-proyecto-previo h3 {
@@ -453,6 +454,10 @@
       margin-bottom: 1rem;
     }
 
+    .ficha-proyecto-previo:last-child {
+      margin-bottom: 0;
+    }
+
     .ficha-proyecto-previo h4 {
       color: #4ade80;
       font-size: 1.05rem;
@@ -463,6 +468,7 @@
       color: #ecfdf5;
       font-size: 0.98rem;
       margin-bottom: 0.8rem;
+      text-align: justify;
     }
 
     .grupo-enlaces-proyecto {
@@ -481,6 +487,7 @@
       padding: 0.58rem 1.05rem;
       border-radius: 7px;
       font-size: 0.92rem;
+      cursor: pointer;
       transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
     }
 
@@ -871,6 +878,44 @@
       display: flex;
     }
 
+    .marcador-partidas {
+      position: relative;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.55rem;
+      background-color: rgba(4, 10, 7, 0.85);
+      border: 1px solid rgba(0, 255, 136, 0.35);
+      border-radius: 8px;
+      padding: 0.55rem 0.7rem;
+      text-align: center;
+    }
+
+    .stat-partida {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .stat-etiqueta {
+      font-size: 0.74rem;
+      color: #a7f3d0;
+    }
+
+    .stat-valor {
+      font-size: 1.05rem;
+      font-weight: bold;
+      color: #00ff88;
+    }
+
+    .stat-valor.ganadas {
+      color: #4ade80;
+    }
+
+    .stat-valor.perdidas {
+      color: #fda4af;
+    }
+
     .contenedor-juego h3,
     .contenedor-juego .sub-juego,
     .contenedor-juego .intentos {
@@ -1043,24 +1088,6 @@
       font-size: 0.92rem;
     }
 
-    .panel-experiencia h3 {
-      color: #00ff88;
-      margin-bottom: 0.95rem;
-      font-size: 1.25rem;
-      padding-bottom: 0.5rem;
-      border-bottom: 1px solid rgba(0, 255, 136, 0.3);
-      text-shadow: 0 0 10px rgba(0, 255, 136, 0.22);
-    }
-
-    .panel-experiencia p {
-      color: #ecfdf5;
-      font-size: 1rem;
-      background-color: rgba(4, 10, 7, 0.65);
-      padding: 1rem 1.15rem;
-      border-radius: 10px;
-      border-left: 3px solid #38bdf8;
-    }
-
     footer {
       text-align: center;
       padding: 1.3rem;
@@ -1078,12 +1105,6 @@
       white-space: nowrap;
     }
 
-    @media (max-width: 850px) {
-      .lista-integrantes {
-        grid-template-columns: 1fr;
-      }
-    }
-
     @media (max-width: 700px) {
       .grid-proposito {
         grid-template-columns: 1fr;
@@ -1093,6 +1114,14 @@
         flex-direction: column;
         align-items: center;
         text-align: center;
+      }
+
+      .detalle-integrante-contenido p {
+        text-align: justify;
+      }
+
+      .acciones-integrante {
+        justify-content: center;
       }
 
       .botones-juego {
@@ -1122,7 +1151,9 @@
   <header class="barra-superior">
     <nav class="botones-arriba">
       <button type="button" class="btn-nav activo" data-seccion="inicio">Inicio</button>
-      <button type="button" class="btn-nav" data-seccion="integrantes">Integrantes</button>
+      <button type="button" class="btn-nav" data-seccion="integrante-1" data-integrante="1">Juan Ernesto Pilier Rijo</button>
+      <button type="button" class="btn-nav" data-seccion="integrante-2" data-integrante="2">Ivor Junior Bird Milford</button>
+      <button type="button" class="btn-nav" data-seccion="integrante-3" data-integrante="3">Juan Emmanuel King Quezada</button>
 
       <div class="menu-desplegable">
         <button type="button" class="btn-nav btn-menu-padre" data-padres="juego-secreto,proyectos-anteriores">
@@ -1131,25 +1162,6 @@
         <div class="submenu">
           <button type="button" class="btn-subitem" data-seccion="juego-secreto">Proyecto Final (Juego)</button>
           <button type="button" class="btn-subitem" data-seccion="proyectos-anteriores">Proyectos Anteriores</button>
-        </div>
-      </div>
-
-      <button type="button" class="btn-nav" data-seccion="experiencias">Experiencias</button>
-
-      <div class="menu-desplegable">
-        <button type="button" class="btn-nav btn-menu-padre">
-          Blog ▾
-        </button>
-        <div class="submenu">
-          <a href="https://sites.google.com/view/hack-fox/p%C3%A1gina-principal" target="_blank" rel="noopener noreferrer" class="btn-subitem">
-            Blog - Juan Ernesto Pilier Rijo
-          </a>
-          <a href="https://ijbmtabaco.blogspot.com/2026/11/el-tabaco-dominicano.html?m=1" target="_blank" rel="noopener noreferrer" class="btn-subitem">
-            Blog - Ivor Junior Bird Milford
-          </a>
-          <a href="https://sites.google.com/view/rdtechnoticias/inicio" target="_blank" rel="noopener noreferrer" class="btn-subitem">
-            Blog - Juan Emmanuel King Quezada
-          </a>
         </div>
       </div>
     </nav>
@@ -1184,27 +1196,19 @@
     </div>
   </section>
 
-  <section id="integrantes" class="seccion-bloque vista-seccion">
-    <h2>Integrantes</h2>
+  <section id="integrante-1" class="seccion-bloque vista-seccion">
+    <h2>Integrante</h2>
+    <div id="detalle-integrante-1" class="panel-detalle visible"></div>
+  </section>
 
-    <div class="lista-integrantes">
-      <div class="tarjeta-selector-integrante">
-        <span class="nombre-selector">Juan Ernesto Pilier Rijo</span>
-        <button type="button" class="btn-sobre" data-id="1">Sobre Mí</button>
-      </div>
+  <section id="integrante-2" class="seccion-bloque vista-seccion">
+    <h2>Integrante</h2>
+    <div id="detalle-integrante-2" class="panel-detalle visible"></div>
+  </section>
 
-      <div class="tarjeta-selector-integrante">
-        <span class="nombre-selector">Ivor Junior Bird Milford</span>
-        <button type="button" class="btn-sobre" data-id="2">Sobre Mí</button>
-      </div>
-
-      <div class="tarjeta-selector-integrante">
-        <span class="nombre-selector">Juan Emmanuel King Quezada</span>
-        <button type="button" class="btn-sobre" data-id="3">Sobre Mí</button>
-      </div>
-    </div>
-
-    <div id="detalle-integrante" class="panel-detalle"></div>
+  <section id="integrante-3" class="seccion-bloque vista-seccion">
+    <h2>Integrante</h2>
+    <div id="detalle-integrante-3" class="panel-detalle visible"></div>
   </section>
 
   <section id="juego-secreto" class="seccion-bloque vista-seccion">
@@ -1236,6 +1240,21 @@
       </div>
 
       <div class="contenedor-juego" id="caja-juego">
+        <div class="marcador-partidas">
+          <div class="stat-partida">
+            <span class="stat-etiqueta">🎮 Partidas jugadas</span>
+            <span class="stat-valor" id="contador-jugadas">0</span>
+          </div>
+          <div class="stat-partida">
+            <span class="stat-etiqueta">🏆 Ganadas</span>
+            <span class="stat-valor ganadas" id="contador-ganadas">0</span>
+          </div>
+          <div class="stat-partida">
+            <span class="stat-etiqueta">💀 Perdidas</span>
+            <span class="stat-valor perdidas" id="contador-perdidas">0</span>
+          </div>
+        </div>
+
         <div class="escena-hacker" id="escena-hacker">
           <svg class="svg-hacker" viewBox="0 0 340 115" role="img" aria-label="Hacker escribiendo código, señalando la pantalla y reaccionando al resultado">
             <rect x="155" y="10" width="130" height="74" rx="6" fill="#04100a" stroke="#00ff88" stroke-width="2"/>
@@ -1304,24 +1323,6 @@
     </div>
   </section>
 
-  <section id="experiencias" class="seccion-bloque vista-seccion">
-    <h2>Experiencias</h2>
-
-    <div class="lista-botones-nombres">
-      <button type="button" class="btn-persona btn-experiencia" data-id="1">
-        Juan Ernesto Pilier Rijo
-      </button>
-      <button type="button" class="btn-persona btn-experiencia" data-id="2">
-        Ivor Junior Bird Milford
-      </button>
-      <button type="button" class="btn-persona btn-experiencia" data-id="3">
-        Juan Emmanuel King Quezada
-      </button>
-    </div>
-
-    <div id="detalle-experiencia" class="panel-detalle panel-experiencia"></div>
-  </section>
-
   <section id="proyectos-anteriores" class="seccion-bloque vista-seccion">
     <h2>Proyectos Anteriores</h2>
 
@@ -1359,7 +1360,13 @@
           info: [
             "En el ITLA me formé en gestión de incidentes de ciberseguridad, hacking con Kali Linux, administración de Windows Server, redes de la información y fundamentos técnicos del computador, lo que me enseñó a analizar vulnerabilidades, responder ante amenazas y administrar sistemas y redes con criterio práctico.",
             "En el INFOTEP profundicé en redes empresariales y de comunicación de datos (CCNA 1, CCNA 2 y CCNA 3, DataCOM e infraestructura de redes), administración de bases de datos, sistemas operativos Linux, programación en Python y C#, desarrollo de aplicaciones en las nubes, inteligencia artificial y creación de chatbots, además de habilidades gerenciales y facilitación de procesos formativos; todo ello me ha permitido conectar la teoría con la resolución real de problemas técnicos y la construcción de soluciones."
-          ]
+          ],
+          blog: {
+            titulo: "Blog - Juan Ernesto Pilier Rijo",
+            descripcion: "Accede al espacio personal y publicaciones de ciberseguridad y tecnología de Juan Ernesto Pilier Rijo.",
+            url: "https://sites.google.com/view/hack-fox/p%C3%A1gina-principal",
+            textoBoton: "Abrir Blog"
+          }
         },
         "2": {
           nombre: "Ivor Junior Bird Milford",
@@ -1375,7 +1382,13 @@
           info: [
             "Comerciante dedicado al área del tabaco y estudiante de ingeniería, apasionado por la tradición, el cultivo y la cultura tabacalera de la República Dominicana.",
             "En su blog comparte información sobre la historia y el valor del tabaco dominicano, integrando su experiencia comercial con el uso de herramientas digitales para dar a conocer este sector."
-          ]
+          ],
+          blog: {
+            titulo: "Blog - Ivor Junior Bird Milford",
+            descripcion: "Lee los artículos dedicados a la cultura, tradición y cultivo del tabaco dominicano.",
+            url: "https://ijbmtabaco.blogspot.com/2026/11/el-tabaco-dominicano.html?m=1",
+            textoBoton: "Abrir Blog"
+          }
         },
         "3": {
           nombre: "Juan Emmanuel King Quezada",
@@ -1389,7 +1402,13 @@
           info: [
             "Estudiante de Ingeniería en Sistemas apasionado por la tecnología, la innovación, la ciberseguridad y la inteligencia artificial. Creador de RD TECH Noticias para compartir actualidad tecnológica y cultura digital en República Dominicana.",
             "Aficionado al baloncesto y al softball, valores que refuerzan su disciplina y trabajo en equipo, con el objetivo de seguir creciendo en tecnología y seguridad informática aportando información útil."
-          ]
+          ],
+          blog: {
+            titulo: "Blog - Juan Emmanuel King Quezada (RD TECH Noticias)",
+            descripcion: "Explora noticias tecnológicas, innovación y actualidad digital en RD TECH Noticias.",
+            url: "https://sites.google.com/view/rdtechnoticias/inicio",
+            textoBoton: "Abrir Blog"
+          }
         }
       };
 
@@ -1413,8 +1432,17 @@
 
       const proyectosAnterioresData = {
         "1": {
-          titulo: "Proyectos Anteriores - Juan Ernesto Pilier Rijo",
+          titulo: "Proyectos - Juan Ernesto Pilier Rijo",
           proyectos: [
+            {
+              nombre: "Proyecto Final TSI: Número Secreto",
+              descripcion:
+                "Juego interactivo con personaje hacker en SVG, animaciones CSS, audio generado con Web Audio API, control de intentos, aviso de números repetidos y marcador de partidas.",
+              appUrl: "#juego-secreto",
+              appTexto: "Ir al Juego Número Secreto",
+              repoUrl: "",
+              repoTexto: ""
+            },
             {
               nombre: "Satín Confort",
               descripcion:
@@ -1436,34 +1464,133 @@
           ]
         },
         "2": {
-          titulo: "Proyectos Anteriores - Ivor Junior Bird Milford",
+          titulo: "Proyectos - Ivor Junior Bird Milford",
           proyectos: [
             {
-              nombre: "Sin proyectos registrados",
+              nombre: "Proyecto Final TSI: Número Secreto",
               descripcion:
-                "Sin proyectos anteriores registrados en este apartado para este integrante.",
-              appUrl: "",
-              appTexto: "",
+                "Participación en el portafolio y proyecto final de TSI: diseño visual, contrastes, presentación de contenido y escalado del área del juego.",
+              appUrl: "#juego-secreto",
+              appTexto: "Ir al Juego Número Secreto",
               repoUrl: "",
               repoTexto: ""
             }
           ]
         },
         "3": {
-          titulo: "Proyectos Anteriores - Juan Emmanuel King Quezada",
+          titulo: "Proyectos - Juan Emmanuel King Quezada",
           proyectos: [
             {
-              nombre: "Sin proyectos registrados",
+              nombre: "Proyecto Final TSI: Número Secreto",
               descripcion:
-                "Sin proyectos anteriores registrados en este apartado para este integrante.",
-              appUrl: "",
-              appTexto: "",
+                "Participación en la estructura general del sitio, navegación entre vistas y lógica del juego Número Secreto (1 al 10, 3 intentos y pistas).",
+              appUrl: "#juego-secreto",
+              appTexto: "Ir al Juego Número Secreto",
               repoUrl: "",
               repoTexto: ""
             }
           ]
         }
       };
+
+      function construirFichasProyectosHtml(item) {
+        return item.proyectos.map(function (proy) {
+          const esEnlaceInterno = proy.appUrl && proy.appUrl.startsWith("#");
+          const botonApp = proy.appUrl
+            ? (esEnlaceInterno
+                ? '<button type="button" class="enlace-repo btn-ir-juego">' + proy.appTexto + '</button>'
+                : '<a href="' + proy.appUrl + '" target="_blank" rel="noopener noreferrer" class="enlace-repo">' + proy.appTexto + '</a>')
+            : '';
+          const botonRepo = proy.repoUrl
+            ? '<a href="' + proy.repoUrl + '" target="_blank" rel="noopener noreferrer" class="enlace-repo secundario">' + proy.repoTexto + '</a>'
+            : '';
+          const grupoBotones = (botonApp || botonRepo)
+            ? '<div class="grupo-enlaces-proyecto">' + botonApp + botonRepo + '</div>'
+            : '';
+
+          return (
+            '<div class="ficha-proyecto-previo">' +
+              '<h4>' + proy.nombre + '</h4>' +
+              '<p>' + proy.descripcion + '</p>' +
+              grupoBotones +
+            '</div>'
+          );
+        }).join("");
+      }
+
+      function renderizarIntegrante(id) {
+        const contenedor = document.getElementById("detalle-integrante-" + id);
+        const persona = integrantesData[id];
+        if (!contenedor || !persona) return;
+
+        const parrafosInfo = persona.info.map(function (texto) {
+          return "<p>" + texto + "</p>";
+        }).join("");
+
+        const primeraRuta = persona.candidatosFoto[0];
+        const candidatosEncoded = encodeURIComponent(JSON.stringify(persona.candidatosFoto));
+
+        const exp = experienciasData[id];
+        const proy = proyectosAnterioresData[id];
+        const fichasProyectosHtml = construirFichasProyectosHtml(proy);
+
+        contenedor.innerHTML =
+          '<div class="detalle-integrante-contenido">' +
+            '<div class="columna-foto-integrante">' +
+              '<img src="' + primeraRuta + '" alt="' + persona.nombre + '" data-candidates="' + candidatosEncoded + '" data-cidx="1" onerror="const list=JSON.parse(decodeURIComponent(this.dataset.candidates));const idx=Number(this.dataset.cidx);if(idx<list.length){this.dataset.cidx=idx+1;this.src=list[idx];}">' +
+            '</div>' +
+            '<div style="flex: 1; min-width: 0;">' +
+              '<h3>' + persona.nombre + '</h3>' +
+              '<p class="matricula">Matrícula: <strong>' + persona.matricula + '</strong></p>' +
+              parrafosInfo +
+              '<div class="acciones-integrante">' +
+                '<button type="button" class="btn-integrante-tab" data-integrante="' + id + '" data-tab="experiencia">Experiencia</button>' +
+                '<button type="button" class="btn-integrante-tab" data-integrante="' + id + '" data-tab="blog">Blog</button>' +
+                '<button type="button" class="btn-integrante-tab" data-integrante="' + id + '" data-tab="proyectos">Proyectos</button>' +
+              '</div>' +
+              '<div class="subpanel-integrante" id="subpanel-' + id + '-experiencia">' +
+                '<h4 class="titulo-subpanel">' + exp.titulo + '</h4>' +
+                '<p>' + exp.parrafo + '</p>' +
+              '</div>' +
+              '<div class="subpanel-integrante" id="subpanel-' + id + '-blog">' +
+                '<h4 class="titulo-subpanel">' + persona.blog.titulo + '</h4>' +
+                '<p>' + persona.blog.descripcion + '</p>' +
+                '<div class="grupo-enlaces-proyecto">' +
+                  '<a href="' + persona.blog.url + '" target="_blank" rel="noopener noreferrer" class="enlace-repo">' + persona.blog.textoBoton + '</a>' +
+                '</div>' +
+              '</div>' +
+              '<div class="subpanel-integrante" id="subpanel-' + id + '-proyectos">' +
+                '<h4 class="titulo-subpanel">' + proy.titulo + '</h4>' +
+                fichasProyectosHtml +
+              '</div>' +
+            '</div>' +
+          '</div>';
+
+        const botonesTab = contenedor.querySelectorAll(".btn-integrante-tab");
+        botonesTab.forEach(function (btnTab) {
+          btnTab.addEventListener("click", function () {
+            const tabNombre = btnTab.getAttribute("data-tab");
+            const panelDestino = document.getElementById("subpanel-" + id + "-" + tabNombre);
+            const yaActivo = btnTab.classList.contains("activo");
+
+            botonesTab.forEach(function (b) {
+              b.classList.remove("activo");
+            });
+            contenedor.querySelectorAll(".subpanel-integrante").forEach(function (sp) {
+              sp.classList.remove("visible");
+            });
+
+            if (!yaActivo && panelDestino) {
+              btnTab.classList.add("activo");
+              panelDestino.classList.add("visible");
+            }
+          });
+        });
+      }
+
+      renderizarIntegrante("1");
+      renderizarIntegrante("2");
+      renderizarIntegrante("3");
 
       const btnMusicaJuego = document.getElementById("btn-musica-juego");
       let audioCtx = null;
@@ -1652,6 +1779,12 @@
         });
       }
 
+      function reactivarAnimacionPanel(panel) {
+        panel.classList.remove("visible");
+        void panel.offsetWidth;
+        panel.classList.add("visible");
+      }
+
       function mostrarSeccion(destino) {
         if (destino !== "juego-secreto") {
           detenerMusicaJuego(false);
@@ -1674,6 +1807,10 @@
         const seccionActiva = document.getElementById(destino);
         if (seccionActiva) {
           seccionActiva.classList.add("activa");
+          const panelInterno = seccionActiva.querySelector(".panel-detalle");
+          if (panelInterno) {
+            reactivarAnimacionPanel(panelInterno);
+          }
         }
 
         botonesSeccion.forEach(function (el) {
@@ -1712,99 +1849,23 @@
         });
       });
 
-      document.querySelectorAll(".submenu a.btn-subitem").forEach(function (enlaceBlog) {
-        enlaceBlog.addEventListener("click", function () {
-          cerrarTodosLosMenus();
-        });
-      });
-
       document.addEventListener("click", function (event) {
         if (!event.target.closest(".menu-desplegable")) {
           cerrarTodosLosMenus();
         }
       });
 
-      function reactivarAnimacionPanel(panel) {
-        panel.classList.remove("visible");
-        void panel.offsetWidth;
-        panel.classList.add("visible");
-      }
-
-      let integranteAbierto = null;
-      const panelIntegrante = document.getElementById("detalle-integrante");
-      const botonesSobre = document.querySelectorAll(".btn-sobre");
-
-      botonesSobre.forEach(function (boton) {
-        boton.addEventListener("click", function () {
-          const id = boton.getAttribute("data-id");
-
-          if (integranteAbierto === id && panelIntegrante.classList.contains("visible")) {
-            panelIntegrante.classList.remove("visible");
-            boton.classList.remove("activo");
-            integranteAbierto = null;
-            return;
-          }
-
-          botonesSobre.forEach(function (b) {
-            b.classList.remove("activo");
-          });
-          boton.classList.add("activo");
-
-          const persona = integrantesData[id];
-          const parrafosInfo = persona.info.map(function (texto) {
-            return "<p>" + texto + "</p>";
-          }).join("");
-
-          const primeraRuta = persona.candidatosFoto[0];
-          const candidatosEncoded = encodeURIComponent(JSON.stringify(persona.candidatosFoto));
-
-          panelIntegrante.innerHTML =
-            '<div class="detalle-integrante-contenido">' +
-              '<div class="columna-foto-integrante">' +
-                '<img src="' + primeraRuta + '" alt="' + persona.nombre + '" data-candidates="' + candidatosEncoded + '" data-cidx="1" onerror="const list=JSON.parse(decodeURIComponent(this.dataset.candidates));const idx=Number(this.dataset.cidx);if(idx<list.length){this.dataset.cidx=idx+1;this.src=list[idx];}">' +
-              '</div>' +
-              '<div>' +
-                '<h3>' + persona.nombre + '</h3>' +
-                '<p class="matricula">Matrícula: <strong>' + persona.matricula + '</strong></p>' +
-                parrafosInfo +
-              '</div>' +
-            '</div>';
-
-          reactivarAnimacionPanel(panelIntegrante);
-          integranteAbierto = id;
-        });
-      });
-
-      let experienciaAbierta = null;
-      const panelExperiencia = document.getElementById("detalle-experiencia");
-      const botonesExperiencias = document.querySelectorAll(".btn-experiencia");
-
-      botonesExperiencias.forEach(function (boton) {
-        boton.addEventListener("click", function () {
-          const id = boton.getAttribute("data-id");
-
-          if (experienciaAbierta === id && panelExperiencia.classList.contains("visible")) {
-            panelExperiencia.classList.remove("visible");
-            boton.classList.remove("activo");
-            experienciaAbierta = null;
-            return;
-          }
-
-          botonesExperiencias.forEach(function (b) {
-            b.classList.remove("activo");
-          });
-          boton.classList.add("activo");
-
-          const exp = experienciasData[id];
-          panelExperiencia.innerHTML = "<h3>" + exp.titulo + "</h3><p>" + exp.parrafo + "</p>";
-          reactivarAnimacionPanel(panelExperiencia);
-          experienciaAbierta = id;
-        });
-      });
-
       let proyectoPrevioAbierto = null;
       const panelProyectoPrevio = document.getElementById("detalle-proyecto-previo");
       const botonesProyectosPrevios = document.querySelectorAll(".btn-proyecto-previo");
+
+      function enlazarBotonesIrJuego(contenedor) {
+        contenedor.querySelectorAll(".btn-ir-juego").forEach(function (btnIr) {
+          btnIr.addEventListener("click", function () {
+            mostrarSeccion("juego-secreto");
+          });
+        });
+      }
 
       botonesProyectosPrevios.forEach(function (boton) {
         boton.addEventListener("click", function () {
@@ -1823,34 +1884,23 @@
           boton.classList.add("activo");
 
           const item = proyectosAnterioresData[id];
-          const fichasHtml = item.proyectos.map(function (proy) {
-            const botonApp = proy.appUrl
-              ? '<a href="' + proy.appUrl + '" target="_blank" rel="noopener noreferrer" class="enlace-repo">' + proy.appTexto + '</a>'
-              : '';
-            const botonRepo = proy.repoUrl
-              ? '<a href="' + proy.repoUrl + '" target="_blank" rel="noopener noreferrer" class="enlace-repo secundario">' + proy.repoTexto + '</a>'
-              : '';
-            const grupoBotones = (botonApp || botonRepo)
-              ? '<div class="grupo-enlaces-proyecto">' + botonApp + botonRepo + '</div>'
-              : '';
-
-            return (
-              '<div class="ficha-proyecto-previo">' +
-                '<h4>' + proy.nombre + '</h4>' +
-                '<p>' + proy.descripcion + '</p>' +
-                grupoBotones +
-              '</div>'
-            );
-          }).join("");
-
-          panelProyectoPrevio.innerHTML = "<h3>" + item.titulo + "</h3>" + fichasHtml;
+          panelProyectoPrevio.innerHTML = "<h3>" + item.titulo + "</h3>" + construirFichasProyectosHtml(item);
+          enlazarBotonesIrJuego(panelProyectoPrevio);
           reactivarAnimacionPanel(panelProyectoPrevio);
           proyectoPrevioAbierto = id;
         });
       });
 
+      document.querySelectorAll("[id^='integrante-']").forEach(function (secInt) {
+        enlazarBotonesIrJuego(secInt);
+      });
+
       let numeroSecreto = null;
       let intentosRestantes = 3;
+      let numerosUsados = [];
+      let partidasJugadas = 0;
+      let partidasGanadas = 0;
+      let partidasPerdidas = 0;
       let timerEstadoHacker = null;
 
       const introJuego = document.getElementById("intro-juego");
@@ -1860,11 +1910,20 @@
       const inputNumero = document.getElementById("input-numero");
       const mensajeJuego = document.getElementById("mensaje-juego");
       const contadorIntentos = document.getElementById("contador-intentos");
+      const contadorJugadas = document.getElementById("contador-jugadas");
+      const contadorGanadas = document.getElementById("contador-ganadas");
+      const contadorPerdidas = document.getElementById("contador-perdidas");
       const btnIntentar = document.getElementById("btn-intentar");
       const btnReiniciar = document.getElementById("btn-reiniciar");
       const cajaJuego = document.getElementById("caja-juego");
       const zonaCelebracion = document.getElementById("zona-celebracion");
       const carabelaBurla = document.getElementById("carabela-burla");
+
+      function actualizarMarcadorPartidas() {
+        if (contadorJugadas) contadorJugadas.textContent = partidasJugadas;
+        if (contadorGanadas) contadorGanadas.textContent = partidasGanadas;
+        if (contadorPerdidas) contadorPerdidas.textContent = partidasPerdidas;
+      }
 
       function reproducirAnimacionHacker() {
         clearTimeout(timerEstadoHacker);
@@ -1920,6 +1979,9 @@
       async function iniciarJuego() {
         numeroSecreto = Math.floor(Math.random() * 10) + 1;
         intentosRestantes = 3;
+        numerosUsados = [];
+        partidasJugadas++;
+        actualizarMarcadorPartidas();
 
         contadorIntentos.textContent = intentosRestantes;
         mensajeJuego.textContent = "";
@@ -1952,11 +2014,21 @@
           return;
         }
 
+        if (numerosUsados.includes(numeroUsuario)) {
+          mensajeJuego.textContent = "⚠️ Ya utilizaste este número, intenta con otro.";
+          inputNumero.value = "";
+          inputNumero.focus();
+          return;
+        }
+
+        numerosUsados.push(numeroUsuario);
         intentosRestantes--;
         contadorIntentos.textContent = intentosRestantes;
         inputNumero.value = "";
 
         if (numeroUsuario === numeroSecreto) {
+          partidasGanadas++;
+          actualizarMarcadorPartidas();
           mensajeJuego.textContent = "¡Felicidades! Adivinaste el número secreto (" + numeroSecreto + ").";
           cajaJuego.classList.add("ganador");
           carabelaBurla.classList.remove("activa");
@@ -1968,6 +2040,8 @@
         }
 
         if (intentosRestantes === 0) {
+          partidasPerdidas++;
+          actualizarMarcadorPartidas();
           mensajeJuego.textContent = "Has perdido. El número secreto era " + numeroSecreto + ".";
           cajaJuego.classList.add("perdedor");
           limpiarCelebracion();
